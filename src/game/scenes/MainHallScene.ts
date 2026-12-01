@@ -55,11 +55,11 @@ export class MainHallScene extends RoomScene {
       c.add(g);
       return g;
     };
-    const place = (pivotX: number, pivotY: number, build: (c: Phaser.GameObjects.Container) => void) => {
+    const place = (pivotX: number, pivotY: number, build: (c: Phaser.GameObjects.Container) => void, s = S) => {
       const c = this.add.container(0, 0).setDepth(3);
       build(c);
-      c.setScale(S);
-      c.setPosition(pivotX * (1 - S), pivotY * (1 - S));
+      c.setScale(s);
+      c.setPosition(pivotX * (1 - s), pivotY * (1 - s));
     };
 
     place(68, 34, (c) => this.drawWindow(gfx(c))); // wall-hung → centre pivot
@@ -69,13 +69,13 @@ export class MainHallScene extends RoomScene {
     place(236, 84, (c) => this.drawTV(gfx(c), c));
     place(42, 131, (c) => {
       this.drawGramophone(gfx(c), 26, 88);
-      this.addMusicBars(c, 50, 74); // lower, closer to the horn
+      this.addMusicBars(c, 40, 74); // lower + left, by the horn
     });
     place(160, 154, (c) => this.drawSofa(gfx(c)));
     place(160, 96, (c) => this.drawCoffeeTable(gfx(c))); // above the sofa, toward the fireplace
     place(278, 120, (c) => this.drawSideTable(gfx(c)));
     place(240, 152, (c) => this.drawLamp(gfx(c), c));
-    place(100, 152, (c) => this.drawPlant(gfx(c), 88, 152)); // right, closer to the sofa
+    place(108, 152, (c) => this.drawPlant(gfx(c), 96, 152), 0.58); // smaller + further right, by the sofa
 
     this.addLighting();
 
