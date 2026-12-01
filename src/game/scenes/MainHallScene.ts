@@ -22,6 +22,8 @@ export class MainHallScene extends RoomScene {
     return {
       paletteKey: "main",
       drawMarkers: false,
+      tod: "day", // keep the room warm & light indoors; the window shows real time
+
       // Border + the whole back-wall band are walls; doors punch the openings.
       isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1 || (r >= 1 && r <= 4),
       doors: [
@@ -90,16 +92,21 @@ export class MainHallScene extends RoomScene {
   private addLighting(): void {
     const w = W;
     const h = ROWS * TILE;
+    // A gentle warm amber wash over the whole room — the "泛黄的灯光".
+    this.add.rectangle(0, 0, w, h, 0xffd27a, 0.12).setOrigin(0, 0).setDepth(8);
+
+    // A light, warm-brown darkness so corners are only slightly dimmer, with
+    // soft warm pools around the lamp, fireplace and window.
     const rt = this.add.renderTexture(0, 0, w, h).setOrigin(0, 0).setDepth(9);
-    rt.fill(0x161020, 0.42);
+    rt.fill(0x2e1d10, 0.22);
     const mask = this.make.image({ key: "lightmask" }, false).setOrigin(0.5).setVisible(false);
     const pool = (x: number, y: number, pw: number, ph: number) => {
       mask.setPosition(x, y).setDisplaySize(pw, ph);
       rt.erase(mask);
     };
-    pool(240, 102, 110, 96); // floor lamp
-    pool(160, 70, 168, 118); // fireplace
-    pool(68, 44, 104, 92); // daylight through the window
+    pool(240, 102, 128, 110); // floor lamp
+    pool(160, 70, 188, 130); // fireplace
+    pool(68, 44, 116, 100); // daylight through the window
     mask.destroy();
   }
 
