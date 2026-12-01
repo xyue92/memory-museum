@@ -9,7 +9,24 @@ export class BootScene extends Phaser.Scene {
   create(): void {
     this.makePlayer();
     this.makeCat();
+    this.makeLightMask();
     this.scene.start("entrance");
+  }
+
+  /** A soft radial mask (white centre → transparent edge) used to erase light
+   *  pools out of a darkness overlay, so rooms have lit and unlit areas. */
+  private makeLightMask(): void {
+    const s = 128;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = s;
+    const ctx = canvas.getContext("2d")!;
+    const grad = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.55, "rgba(255,255,255,0.65)");
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, s, s);
+    this.textures.addCanvas("lightmask", canvas);
   }
 
   private makePlayer(): void {

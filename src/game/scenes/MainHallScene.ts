@@ -75,11 +75,32 @@ export class MainHallScene extends RoomScene {
     place(240, 152, (c) => this.drawLamp(gfx(c), c));
     place(80, 152, (c) => this.drawPlant(gfx(c), 68, 152));
 
+    this.addLighting();
+
     // Dust motes drifting in the window light.
     for (const [mx, my] of [[80, 50], [94, 62], [70, 70]] as const) {
       const mote = this.add.ellipse(mx, my, 2, 2, WARM.fireHot, 0.5).setDepth(5);
       this.tweens.add({ targets: mote, y: my + 10, alpha: 0, duration: 2600 + mx * 12, repeat: -1, ease: "Sine.inOut" });
     }
+  }
+
+  /** A darkness overlay with light pools erased around the lamp, fireplace and
+   *  window, so the room reads as having lit and unlit areas. Sits below the
+   *  player so the character stays readable. */
+  private addLighting(): void {
+    const w = W;
+    const h = ROWS * TILE;
+    const rt = this.add.renderTexture(0, 0, w, h).setOrigin(0, 0).setDepth(9);
+    rt.fill(0x161020, 0.42);
+    const mask = this.make.image({ key: "lightmask" }, false).setOrigin(0.5).setVisible(false);
+    const pool = (x: number, y: number, pw: number, ph: number) => {
+      mask.setPosition(x, y).setDisplaySize(pw, ph);
+      rt.erase(mask);
+    };
+    pool(240, 102, 110, 96); // floor lamp
+    pool(160, 70, 168, 118); // fireplace
+    pool(68, 44, 104, 92); // daylight through the window
+    mask.destroy();
   }
 
   // --- Walls + floor --------------------------------------------------------
@@ -214,7 +235,7 @@ export class MainHallScene extends RoomScene {
 
     // Flickering fire + glow.
     const base = mantelY + 50; // y74
-    const glow = this.add.ellipse(160, base - 16, 116, 68, WARM.fire, 0.26);
+    const glow = this.add.ellipse(160, base - 16, 150, 92, WARM.fire, 0.28);
     box.add(glow);
     this.tweens.add({ targets: glow, alpha: 0.4, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     const fire = this.add.graphics();
@@ -411,7 +432,7 @@ export class MainHallScene extends RoomScene {
     r(236, 148, 8, 4, WARM.metal); // base
     r(231, 82, 18, 5, 0xf3d79a); // shade — top square (lighter)
     r(228, 87, 24, 8, WARM.cream); // shade — lower square (wider)
-    const glow = this.add.ellipse(240, 100, 46, 40, WARM.fireHot, 0.18);
+    const glow = this.add.ellipse(240, 100, 72, 62, WARM.fireHot, 0.2);
     box.add(glow);
   }
 
