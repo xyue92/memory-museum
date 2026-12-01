@@ -233,12 +233,15 @@ export class MainHallScene extends RoomScene {
     g.fillCircle(x + 13, y + 7, 1.5);
     g.lineStyle(1, 0xc89a50, 1);
     g.lineBetween(x + 13, y + 7, x + 24, y + 2); // tonearm
-    // Brass horn drawn as an upright bar with a small bell on top.
-    r(x + 24, y - 2, 7, 8, 0x8a6a2e); // mount on the box
-    r(x + 25, y - 18, 5, 18, 0xc89a50); // horn shaft
-    r(x + 26, y - 18, 2, 18, 0xe8c070); // highlight stripe
-    r(x + 23, y - 20, 9, 4, 0xe8c070); // bell opening
-    r(x + 23, y - 20, 9, 1, 0xf3d79a); // bell rim highlight
+    // Brass horn as three stacked segments, flaring upward (reads as a horn).
+    r(x + 24, y - 1, 7, 6, 0x8a6a2e); // mount on the box
+    r(x + 25, y - 6, 4, 7, 0xc89a50); // neck (narrow)
+    r(x + 26, y - 6, 1, 7, 0xe8c070);
+    r(x + 23, y - 13, 7, 8, 0xc89a50); // middle
+    r(x + 24, y - 13, 2, 8, 0xe8c070);
+    r(x + 21, y - 21, 11, 9, 0xe8c070); // bell (widest)
+    r(x + 23, y - 20, 7, 4, 0xb8863f); // bell inner shadow
+    r(x + 21, y - 21, 11, 1, 0xf3d79a); // bell rim highlight
   }
 
   /** Two little equalizer bars bouncing above the gramophone horn. */
