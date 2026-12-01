@@ -54,12 +54,11 @@ export class MainHallScene extends RoomScene {
     this.drawWindow(furn);
     this.drawFireplace(furn);
     this.drawTV(furn);
-    this.drawGramophone(furn);
     this.drawSofa(furn);
     this.drawCoffeeTable(furn);
     this.drawSideTable(furn);
     this.drawLamp(furn);
-    this.drawPlant(furn, 112, 150);
+    this.drawPlant(furn, 40, 134); // left, clear of the sofa (where the gramophone was)
 
     // Dust motes drifting in the window light.
     for (const [mx, my] of [[80, 50], [94, 62], [70, 70]] as const) {
@@ -181,22 +180,6 @@ export class MainHallScene extends RoomScene {
   }
 
   // --- Floor furniture ------------------------------------------------------
-  private drawGramophone(g: Phaser.GameObjects.Graphics): void {
-    const r = (x: number, y: number, w: number, h: number, c: number) => {
-      g.fillStyle(c, 1);
-      g.fillRect(x, y, w, h);
-    };
-    r(30, 110, 52, 18, WARM.rugDark); // mat
-    r(38, 96, 36, 14, 0x1c1c22); // cabinet
-    r(40, 110, 4, 8, WARM.woodDark); // legs
-    r(68, 110, 4, 8, WARM.woodDark);
-    g.fillStyle(WARM.fireHot, 1);
-    g.fillTriangle(58, 98, 78, 84, 78, 98); // brass horn
-    // small wall picture above-left
-    r(20, 60, 10, 10, WARM.woodDark);
-    r(22, 62, 6, 6, 0x9fb6c9);
-  }
-
   private drawSofa(g: Phaser.GameObjects.Graphics): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
@@ -268,12 +251,21 @@ export class MainHallScene extends RoomScene {
   }
 
   private drawPlant(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
-    g.fillStyle(WARM.woodLight, 1);
-    g.fillRect(x, y, 16, 14); // pot
+    const r = (xx: number, yy: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(xx, yy, w, h);
+    };
+    // Terracotta pot.
+    r(x, y, 24, 4, 0xc87a46); // rim
+    r(x + 2, y + 4, 20, 14, 0xb5673a);
+    // Layered fronds.
+    g.fillStyle(0x3f6e3a, 1);
+    g.fillTriangle(x + 2, y, x + 22, y, x + 12, y - 30); // tall centre
     g.fillStyle(0x4f7a3f, 1);
-    g.fillTriangle(x, y, x + 16, y, x + 8, y - 24);
-    g.fillTriangle(x - 4, y, x + 10, y, x + 3, y - 14);
-    g.fillTriangle(x + 6, y, x + 20, y, x + 13, y - 14);
+    g.fillTriangle(x - 4, y, x + 14, y, x + 3, y - 20); // left
+    g.fillTriangle(x + 10, y, x + 28, y, x + 21, y - 20); // right
+    g.fillStyle(0x5c8a46, 1);
+    g.fillTriangle(x + 5, y, x + 19, y, x + 12, y - 15); // highlight
   }
 
   // --- Doors ----------------------------------------------------------------
