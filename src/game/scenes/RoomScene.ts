@@ -65,6 +65,11 @@ export abstract class RoomScene extends Phaser.Scene {
 
   init(data: SpawnData): void {
     this.spawn = data ?? {};
+    // Phaser reuses the scene instance across restarts, so class fields keep
+    // their old values — reset the per-visit state or movement stays frozen.
+    this.transitioning = false;
+    this.path = [];
+    this.lastHint = undefined;
   }
 
   create(): void {
