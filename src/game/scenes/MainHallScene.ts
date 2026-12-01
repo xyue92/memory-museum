@@ -57,7 +57,7 @@ export class MainHallScene extends RoomScene {
     this.drawSideTable(furn);
     this.drawLamp(furn);
     this.drawGramophone(furn, 26, 88); // upper-left corner, by the wall
-    this.addMusicBars(60, 66); // bouncing "now playing" bars above the horn bell
+    this.addMusicBars(58, 69); // bouncing "now playing" notes above the horn
     this.drawPlant(furn, 68, 152); // lower-right of the gramophone, clear of the sofa
 
     // Dust motes drifting in the window light.
@@ -233,15 +233,15 @@ export class MainHallScene extends RoomScene {
     g.fillCircle(x + 13, y + 7, 1.5);
     g.lineStyle(1, 0xc89a50, 1);
     g.lineBetween(x + 13, y + 7, x + 24, y + 2); // tonearm
-    // Brass horn: three segments stepping up and to the right, flaring like a bell.
-    r(x + 22, y + 1, 6, 5, 0x8a6a2e); // mount on the box
-    r(x + 23, y - 4, 5, 6, 0xc89a50); // neck (narrow)
-    r(x + 24, y - 4, 1, 6, 0xe8c070);
-    r(x + 26, y - 10, 7, 7, 0xc89a50); // middle
-    r(x + 27, y - 10, 2, 7, 0xe8c070);
-    r(x + 29, y - 18, 10, 9, 0xe8c070); // bell (widest), opening up-right
-    r(x + 31, y - 17, 6, 6, 0xb8863f); // inner shadow
-    r(x + 29, y - 18, 10, 1, 0xf3d79a); // bell rim highlight
+    // Brass horn: three vertical bars, left → right, each taller than the last.
+    const bar = (bx: number, h: number) => {
+      r(bx, y + 1 - h, 4, h, 0xc89a50);
+      r(bx + 1, y + 1 - h, 1, h, 0xe8c070); // highlight stripe
+      r(bx, y + 1 - h, 4, 1, 0xf3d79a); // top rim
+    };
+    bar(x + 20, 8); // left (shortest)
+    bar(x + 25, 12); // middle
+    bar(x + 30, 16); // right (tallest)
   }
 
   /** Two little equalizer bars bouncing above the gramophone horn. */
