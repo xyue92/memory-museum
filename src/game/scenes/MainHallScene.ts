@@ -354,17 +354,21 @@ export class MainHallScene extends RoomScene {
     bar(x + 28, y + 5, 16); // right (tallest, lowest bottom)
   }
 
-  /** Two little equalizer bars bouncing above the gramophone horn. */
+  /** Two thin Γ-shaped music notes (vertical stem + horizontal bar on top)
+   *  bobbing above the gramophone horn. */
   private addMusicBars(box: Phaser.GameObjects.Container, x: number, baseY: number): void {
     for (let i = 0; i < 2; i++) {
-      const bar = this.add.rectangle(x + i * 5, baseY, 3, 11, 0xfdf6e3).setOrigin(0.5, 1);
-      box.add(bar);
-      bar.scaleY = 0.35;
+      const note = this.add.container(x + i * 7, baseY);
+      const h = 9 + i * 2;
+      const stem = this.add.rectangle(0, 0, 2, h, 0xfdf6e3).setOrigin(0.5, 1); // vertical
+      const topBar = this.add.rectangle(0, -h, 5, 2, 0xfdf6e3).setOrigin(0, 1); // horizontal, on top
+      note.add([stem, topBar]);
+      box.add(note);
       this.tweens.add({
-        targets: bar,
-        scaleY: 1,
-        duration: 300 + i * 90,
-        delay: i * 140,
+        targets: note,
+        y: baseY - 4,
+        duration: 520 + i * 120,
+        delay: i * 180,
         yoyo: true,
         repeat: -1,
         ease: "Sine.inOut",
