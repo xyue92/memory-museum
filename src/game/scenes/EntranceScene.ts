@@ -17,8 +17,8 @@ export class EntranceScene extends RoomScene {
       paletteKey: "entrance",
       isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1,
       doors: [
-        // Top-centre doorway → main hall (spawn at the hall's entrance doorway).
-        { col: 10, row: 0, to: "main", spawnCol: 10, spawnRow: ROWS - 2 },
+        // Top-centre doorway → main hall (appear in front of the top-right door ②).
+        { col: 10, row: 0, to: "main", spawnCol: 17, spawnRow: 5 },
       ],
       interactables: [
         // Sign-in book (login hook, wired with auth later).
