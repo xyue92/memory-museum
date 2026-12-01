@@ -155,22 +155,38 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    // Three framed pictures above the mantel.
-    const frame = (x: number, w: number, inner: number) => {
-      r(x, 2, w, 15, WARM.woodDark);
-      r(x + 2, 4, w - 4, 11, inner);
-    };
-    frame(120, 16, 0x6a7f9a); // left photo
-    frame(146, 26, 0xd8cdb0); // centre mirror
-    g.fillStyle(0xd8cdb0, 1);
-    g.fillTriangle(146, 4, 172, 4, 159, -3); // arched top
-    frame(182, 16, 0xc98aa0); // right photo
-    // Mantel + candles.
+    // Mantel shelf.
     r(110, 16, 100, 5, WARM.wood);
-    for (const cx of [114, 202]) {
-      r(cx, 9, 4, 8, WARM.cream);
-      r(cx, 5, 4, 4, WARM.fireHot);
-    }
+    r(110, 16, 100, 1, WARM.woodLight);
+
+    // Three clear framed photos above the mantel.
+    // Left — a little landscape.
+    r(118, 2, 20, 14, 0x5a7a9a); // blue frame
+    r(120, 4, 16, 10, WARM.cream); // mat
+    r(121, 5, 14, 5, 0x9fd0e8); // sky
+    r(121, 10, 14, 3, 0x6a9a55); // hill
+    g.fillStyle(0xfff2c0, 1);
+    g.fillCircle(132, 7, 2); // sun
+    // Centre — an arched portrait.
+    g.fillStyle(0xb08968, 1);
+    g.fillTriangle(142, 4, 166, 4, 154, -3); // arched top
+    r(142, 2, 24, 14, 0xb08968); // tan frame
+    r(144, 4, 20, 10, WARM.cream); // mat
+    r(145, 5, 18, 8, 0xe9d9c3); // photo ground
+    g.fillStyle(0x6e4e3a, 1);
+    g.fillCircle(154, 9, 3); // head
+    r(150, 11, 9, 3, 0x6e4e3a); // shoulders
+    // Right — a keepsake photo.
+    r(170, 2, 20, 14, 0xc07a95); // pink frame
+    r(172, 4, 16, 10, WARM.cream); // mat
+    r(173, 5, 14, 8, 0xf2c3d2); // warm ground
+    g.fillStyle(0xffffff, 1);
+    g.fillCircle(180, 8, 2); // a pale figure
+    r(178, 9, 5, 4, 0xffffff);
+
+    // Fresh flowers on each end of the mantel.
+    this.drawFlowers(g, 110);
+    this.drawFlowers(g, 194);
     // Brick surround + firebox.
     r(118, 20, 84, 56, WARM.mortar);
     r(124, 24, 72, 50, WARM.wallBrick);
@@ -195,6 +211,23 @@ export class MainHallScene extends RoomScene {
       from: 0.82, to: 1.08, duration: 420, yoyo: true, repeat: -1, ease: "Sine.inOut",
       onUpdate: (tw) => drawFire(tw.getValue() ?? 1),
     });
+  }
+
+  /** A small pot of colourful flowers for the mantel. */
+  private drawFlowers(g: Phaser.GameObjects.Graphics, cx: number): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(cx + 1, 11, 7, 5, 0xb5673a); // pot
+    r(cx + 1, 11, 7, 1, 0xc87a46); // rim
+    g.fillStyle(0x4f8a43, 1); // stems
+    r(cx + 2, 6, 1, 6, 0x4f8a43);
+    r(cx + 4, 4, 1, 8, 0x4f8a43);
+    r(cx + 6, 6, 1, 6, 0x4f8a43);
+    r(cx + 1, 4, 3, 3, 0xef9fb0); // pink bloom
+    r(cx + 3, 2, 3, 3, 0xf2d06a); // yellow bloom
+    r(cx + 5, 4, 3, 3, 0x6fc2c2); // teal bloom
   }
 
   private drawTV(g: Phaser.GameObjects.Graphics): void {
