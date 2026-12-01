@@ -156,9 +156,7 @@ button.ghost {
 /* "This door leads to …" hint */
 .door-hint {
   position: fixed;
-  bottom: 46px;
-  left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 18;
   font-size: 13px;
   letter-spacing: 0.03em;

@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import EasyStar from "easystarjs";
-import { TILE, COLS, ROWS, TINTS, timeOfDayNow, type TimeOfDay, ROOM_PALETTE } from "../config";
+import { TILE, COLS, ROWS, BASE_W, BASE_H, TINTS, timeOfDayNow, type TimeOfDay, ROOM_PALETTE } from "../config";
 import { gameBus } from "../bus";
 
 export interface Door {
@@ -236,14 +236,24 @@ export abstract class RoomScene extends Phaser.Scene {
     this.checkDoors();
   }
 
-  /** Tell React which door the player is standing near (for a localized hint). */
+  /** Tell React which door the player is standing near (for a localized hint),
+   *  with page coordinates so the hint can sit just beside the door. */
   private updateDoorHint(): void {
     const near = this.cfg.doors.find((d) => this.near(d.col, d.row));
     const to = near ? near.to : null;
-    if (to !== this.lastHint) {
-      this.lastHint = to;
-      gameBus.emit({ type: "door:hint", to });
+    if (to === this.lastHint) return;
+    this.lastHint = to;
+    if (!near) {
+      gameBus.emit({ type: "door:hint", to: null });
+      return;
     }
+    // Anchor just inside the room from the door (above for the bottom door).
+    const wx = near.col * TILE + TILE / 2;
+    const wy = near.row >= ROWS - 1 ? near.row * TILE - 10 : (near.row + 1) * TILE + 4;
+    const b = this.scale.canvasBounds;
+    const x = b.x + (wx / BASE_W) * b.width;
+    const y = b.y + (wy / BASE_H) * b.height;
+    gameBus.emit({ type: "door:hint", to: near.to, x, y });
   }
 
   /** Floating marker over the nearest in-range interactable. */

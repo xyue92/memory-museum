@@ -14,18 +14,29 @@ const DOOR_LABEL: Record<string, string> = {
 
 /** A small "this door leads to …" hint shown when the player is near a door.
  *  Localized (follows the EN / 中文 toggle). */
+interface Hint {
+  to: string;
+  x: number;
+  y: number;
+}
+
 export function DoorHint() {
   const { t } = useTranslation();
-  const [to, setTo] = useState<string | null>(null);
+  const [hint, setHint] = useState<Hint | null>(null);
 
   useEffect(() => {
     return gameBus.on((e: GameEvent) => {
-      if (e.type === "door:hint") setTo(e.to);
+      if (e.type !== "door:hint") return;
+      setHint(e.to ? { to: e.to, x: e.x ?? 0, y: e.y ?? 0 } : null);
     });
   }, []);
 
-  if (!to) return null;
-  const key = DOOR_LABEL[to];
+  if (!hint) return null;
+  const key = DOOR_LABEL[hint.to];
   if (!key) return null;
-  return <div className="door-hint">🚪 {t(key)}</div>;
+  return (
+    <div className="door-hint" style={{ left: hint.x, top: hint.y }}>
+      🚪 {t(key)}
+    </div>
+  );
 }
