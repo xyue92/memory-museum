@@ -187,17 +187,17 @@ export class MainHallScene extends RoomScene {
     r(108, mantelY, 104, 6, WARM.wood);
     r(108, mantelY, 104, 1, WARM.woodLight);
 
-    // Taller brick surround + firebox, base standing on the floor.
-    r(118, mantelY + 6, 84, 62, WARM.mortar); // y30-92
-    r(124, mantelY + 10, 72, 54, WARM.wallBrick); // y34-88
+    // Brick surround + firebox (compact; base sits around the floor line).
+    r(118, mantelY + 6, 84, 48, WARM.mortar); // y30-78
+    r(124, mantelY + 10, 72, 40, WARM.wallBrick); // y34-74
     g.lineStyle(1, WARM.mortar, 0.6);
-    for (let yy = mantelY + 16; yy < mantelY + 60; yy += 8) g.lineBetween(124, yy, 196, yy);
-    r(134, mantelY + 20, 52, 46, 0x241209); // firebox y44-90
-    r(126, mantelY + 64, 68, 6, WARM.woodDark); // hearth y88-94
+    for (let yy = mantelY + 16; yy < mantelY + 46; yy += 8) g.lineBetween(124, yy, 196, yy);
+    r(134, mantelY + 18, 52, 34, 0x241209); // firebox y42-76
+    r(126, mantelY + 50, 68, 6, WARM.woodDark); // hearth y74-80
 
     // Flickering fire + glow.
-    const base = mantelY + 62; // y86
-    const glow = this.add.ellipse(160, base - 20, 124, 80, WARM.fire, 0.26).setDepth(2);
+    const base = mantelY + 50; // y74
+    const glow = this.add.ellipse(160, base - 16, 116, 68, WARM.fire, 0.26).setDepth(2);
     this.tweens.add({ targets: glow, alpha: 0.4, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     const fire = this.add.graphics().setDepth(4);
     const drawFire = (s: number) => {
