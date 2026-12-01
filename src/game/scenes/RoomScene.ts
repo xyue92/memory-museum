@@ -47,9 +47,15 @@ export abstract class RoomScene extends Phaser.Scene {
   private prompt?: Phaser.GameObjects.Arc;
   private spawn: SpawnData = {};
   protected interactableRects = new Map<string, Phaser.GameObjects.Rectangle>();
+  private doorSet = new Set<string>();
 
   protected rectAt(col: number, row: number): Phaser.GameObjects.Rectangle | undefined {
     return this.interactableRects.get(`${col},${row}`);
+  }
+
+  /** A wall, unless a door punches an opening through it. */
+  private isWallEff(col: number, row: number): boolean {
+    return this.cfg.isWall(col, row) && !this.doorSet.has(`${col},${row}`);
   }
 
   /** Subclasses return their room description. */
@@ -63,6 +69,9 @@ export abstract class RoomScene extends Phaser.Scene {
     this.cfg = this.buildRoom();
     const pal = ROOM_PALETTE[this.cfg.paletteKey] ?? ROOM_PALETTE.main;
 
+    // Door tiles sit on the border wall but must stay walkable openings.
+    this.doorSet = new Set(this.cfg.doors.map((d) => `${d.col},${d.row}`));
+
     // Floor.
     this.add.rectangle(0, 0, COLS * TILE, ROWS * TILE, pal.floor).setOrigin(0, 0);
 
@@ -72,7 +81,7 @@ export abstract class RoomScene extends Phaser.Scene {
     for (let r = 0; r < ROWS; r++) {
       grid[r] = [];
       for (let c = 0; c < COLS; c++) {
-        const wall = this.cfg.isWall(c, r);
+        const wall = this.isWallEff(c, r);
         grid[r][c] = wall ? 1 : 0;
         if (wall) {
           // Centred origin so the static physics body lines up with the tile.
@@ -148,14 +157,14 @@ export abstract class RoomScene extends Phaser.Scene {
     for (const [dc, dr] of [[0, 1], [0, -1], [1, 0], [-1, 0]] as const) {
       const c = col + dc;
       const r = row + dr;
-      if (!this.cfg.isWall(c, r) && c >= 0 && c < COLS && r >= 0 && r < ROWS) return { col: c, row: r };
+      if (!this.isWallEff(c, r) && c >= 0 && c < COLS && r >= 0 && r < ROWS) return { col: c, row: r };
     }
     return { col, row };
   }
 
   private pathTo(target: { col: number; row: number }): void {
     if (target.col < 0 || target.col >= COLS || target.row < 0 || target.row >= ROWS) return;
-    if (this.cfg.isWall(target.col, target.row)) return;
+    if (this.isWallEff(target.col, target.row)) return;
     const fromC = Math.floor(this.player.x / TILE);
     const fromR = Math.floor(this.player.y / TILE);
     this.finder.findPath(fromC, fromR, target.col, target.row, (p) => {
