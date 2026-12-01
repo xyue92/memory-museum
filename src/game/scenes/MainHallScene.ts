@@ -251,21 +251,34 @@ export class MainHallScene extends RoomScene {
   }
 
   private drawPlant(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
-    const r = (xx: number, yy: number, w: number, h: number, c: number) => {
-      g.fillStyle(c, 1);
-      g.fillRect(xx, yy, w, h);
+    // Two rounded leaves (left taller) rising from a trapezoid terracotta pot.
+    const leaf = (lx: number, top: number, w: number) => {
+      const h = y - top;
+      g.fillStyle(0x3a6b33, 1);
+      g.fillRoundedRect(lx - 1, top - 1, w + 2, h + 3, 4); // darker rim
+      g.fillStyle(0x4f8a43, 1);
+      g.fillRoundedRect(lx, top, w, h + 2, 4);
+      g.fillStyle(0x6aa557, 1);
+      g.fillRoundedRect(lx + 2, top + 2, 3, h - 4, 2); // highlight
     };
-    // Terracotta pot.
-    r(x, y, 24, 4, 0xc87a46); // rim
-    r(x + 2, y + 4, 20, 14, 0xb5673a);
-    // Layered fronds.
-    g.fillStyle(0x3f6e3a, 1);
-    g.fillTriangle(x + 2, y, x + 22, y, x + 12, y - 30); // tall centre
-    g.fillStyle(0x4f7a3f, 1);
-    g.fillTriangle(x - 4, y, x + 14, y, x + 3, y - 20); // left
-    g.fillTriangle(x + 10, y, x + 28, y, x + 21, y - 20); // right
-    g.fillStyle(0x5c8a46, 1);
-    g.fillTriangle(x + 5, y, x + 19, y, x + 12, y - 15); // highlight
+    leaf(x + 4, y - 28, 10); // tall, left
+    leaf(x + 14, y - 18, 10); // shorter, right
+
+    // Trapezoid pot (wider at the top).
+    g.fillStyle(0xc87a46, 1);
+    g.fillRect(x - 1, y, 26, 4); // rim
+    g.fillStyle(0xb5673a, 1);
+    g.fillPoints(
+      [
+        new Phaser.Geom.Point(x + 1, y + 4),
+        new Phaser.Geom.Point(x + 23, y + 4),
+        new Phaser.Geom.Point(x + 20, y + 18),
+        new Phaser.Geom.Point(x + 4, y + 18),
+      ],
+      true
+    );
+    g.fillStyle(0x9a5330, 1);
+    g.fillRect(x + 5, y + 15, 14, 3); // base shadow
   }
 
   // --- Doors ----------------------------------------------------------------
