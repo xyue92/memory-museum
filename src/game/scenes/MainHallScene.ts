@@ -39,24 +39,41 @@ export class MainHallScene extends RoomScene {
 
   protected decorate(): void {
     const back = this.add.graphics().setDepth(1);
-    const furn = this.add.graphics().setDepth(3);
-
     this.drawShell(back);
     // Doormat marking the way back to the entrance (bottom-centre).
     back.fillStyle(WARM.rugDark, 1);
     back.fillRect(10 * TILE - 10, ROWS * TILE - 12, 36, 9);
-    this.drawWoodDoor(furn, 272); // ② right
-    this.drawTealDoor(furn, 0); // ③ left
-    this.drawWindow(furn);
-    this.drawFireplace(furn);
-    this.drawTV(furn);
-    this.drawSofa(furn);
-    this.drawCoffeeTable(furn);
-    this.drawSideTable(furn);
-    this.drawLamp(furn);
-    this.drawGramophone(furn, 26, 88); // upper-left corner, by the wall
-    this.addMusicBars(48, 66); // bouncing "now playing" notes, up-left of the horn
-    this.drawPlant(furn, 68, 152); // lower-right of the gramophone, clear of the sofa
+
+    // Furniture is drawn at its original coordinates, then each piece is shrunk
+    // in place about its base (pivotX, pivotY) so it stays grounded and keeps its
+    // spot — this brings the whole set into better proportion with the character.
+    const S = 0.72;
+    const gfx = (c: Phaser.GameObjects.Container) => {
+      const g = this.add.graphics();
+      c.add(g);
+      return g;
+    };
+    const place = (pivotX: number, pivotY: number, build: (c: Phaser.GameObjects.Container) => void) => {
+      const c = this.add.container(0, 0).setDepth(3);
+      build(c);
+      c.setScale(S);
+      c.setPosition(pivotX * (1 - S), pivotY * (1 - S));
+    };
+
+    place(68, 34, (c) => this.drawWindow(gfx(c))); // wall-hung → centre pivot
+    place(160, 80, (c) => this.drawFireplace(gfx(c), c));
+    place(288, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right
+    place(8, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left
+    place(236, 84, (c) => this.drawTV(gfx(c), c));
+    place(42, 131, (c) => {
+      this.drawGramophone(gfx(c), 26, 88);
+      this.addMusicBars(c, 48, 66);
+    });
+    place(160, 154, (c) => this.drawSofa(gfx(c)));
+    place(167, 166, (c) => this.drawCoffeeTable(gfx(c)));
+    place(278, 120, (c) => this.drawSideTable(gfx(c)));
+    place(240, 152, (c) => this.drawLamp(gfx(c), c));
+    place(80, 152, (c) => this.drawPlant(gfx(c), 68, 152));
 
     // Dust motes drifting in the window light.
     for (const [mx, my] of [[80, 50], [94, 62], [70, 70]] as const) {
@@ -148,7 +165,7 @@ export class MainHallScene extends RoomScene {
     r(gx, horizon, gw, gy + gh - horizon, pal.ground);
   }
 
-  private drawFireplace(g: Phaser.GameObjects.Graphics): void {
+  private drawFireplace(g: Phaser.GameObjects.Graphics, box: Phaser.GameObjects.Container): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
@@ -197,9 +214,11 @@ export class MainHallScene extends RoomScene {
 
     // Flickering fire + glow.
     const base = mantelY + 50; // y74
-    const glow = this.add.ellipse(160, base - 16, 116, 68, WARM.fire, 0.26).setDepth(2);
+    const glow = this.add.ellipse(160, base - 16, 116, 68, WARM.fire, 0.26);
+    box.add(glow);
     this.tweens.add({ targets: glow, alpha: 0.4, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
-    const fire = this.add.graphics().setDepth(4);
+    const fire = this.add.graphics();
+    box.add(fire);
     const drawFire = (s: number) => {
       fire.clear();
       fire.fillStyle(WARM.fire, 1);
@@ -232,7 +251,7 @@ export class MainHallScene extends RoomScene {
     r(cx + 5, potTop - 8, 3, 3, 0x6fc2c2); // teal bloom
   }
 
-  private drawTV(g: Phaser.GameObjects.Graphics): void {
+  private drawTV(g: Phaser.GameObjects.Graphics, box: Phaser.GameObjects.Container): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
@@ -270,7 +289,8 @@ export class MainHallScene extends RoomScene {
     g.lineBetween(234, 38, 226, 28);
     g.lineBetween(236, 38, 244, 28);
     // A soft scanline sweeping down the screen (the set is on).
-    const scan = this.add.rectangle(234, 42, 32, 1, 0xffffff, 0.22).setOrigin(0.5, 0).setDepth(4);
+    const scan = this.add.rectangle(234, 42, 32, 1, 0xffffff, 0.22).setOrigin(0.5, 0);
+    box.add(scan);
     this.tweens.add({ targets: scan, y: 59, duration: 1700, repeat: -1, ease: "Linear" });
   }
 
@@ -307,9 +327,10 @@ export class MainHallScene extends RoomScene {
   }
 
   /** Two little equalizer bars bouncing above the gramophone horn. */
-  private addMusicBars(x: number, baseY: number): void {
+  private addMusicBars(box: Phaser.GameObjects.Container, x: number, baseY: number): void {
     for (let i = 0; i < 2; i++) {
-      const bar = this.add.rectangle(x + i * 5, baseY, 3, 11, 0xfdf6e3).setOrigin(0.5, 1).setDepth(5);
+      const bar = this.add.rectangle(x + i * 5, baseY, 3, 11, 0xfdf6e3).setOrigin(0.5, 1);
+      box.add(bar);
       bar.scaleY = 0.35;
       this.tweens.add({
         targets: bar,
@@ -381,7 +402,7 @@ export class MainHallScene extends RoomScene {
     r(282, 92, 8, 6, 0x6a7f9a); // a blue keepsake
   }
 
-  private drawLamp(g: Phaser.GameObjects.Graphics): void {
+  private drawLamp(g: Phaser.GameObjects.Graphics, box: Phaser.GameObjects.Container): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
@@ -390,7 +411,8 @@ export class MainHallScene extends RoomScene {
     r(236, 148, 8, 4, WARM.metal); // base
     g.fillStyle(WARM.cream, 1);
     g.fillTriangle(228, 96, 252, 96, 240, 82); // shade
-    this.add.ellipse(240, 102, 46, 40, WARM.fireHot, 0.18).setDepth(2);
+    const glow = this.add.ellipse(240, 102, 46, 40, WARM.fireHot, 0.18);
+    box.add(glow);
   }
 
   private drawPlant(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
