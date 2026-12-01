@@ -25,7 +25,6 @@ export class MainHallScene extends RoomScene {
       // Border + the whole back-wall band are walls; doors punch the openings.
       isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1 || (r >= 1 && r <= 4),
       doors: [
-        { col: 2, row: 4, to: "zone:object", spawnCol: COLS - 3, spawnRow: 6 }, // wood door ① → attic
         { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 2, spawnRow: 6 }, // wood door ② → hallway
         { col: 0, row: 7, to: "zone:sound", spawnCol: COLS - 2, spawnRow: 7 }, // teal door ③ → record room
         { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance
@@ -46,7 +45,6 @@ export class MainHallScene extends RoomScene {
     // Doormat marking the way back to the entrance (bottom-centre).
     back.fillStyle(WARM.rugDark, 1);
     back.fillRect(10 * TILE - 10, ROWS * TILE - 12, 36, 9);
-    this.drawWoodDoor(furn, 16); // ① left
     this.drawWoodDoor(furn, 272); // ② right
     this.drawTealDoor(furn, 0); // ③ left
     this.drawWindow(furn);
