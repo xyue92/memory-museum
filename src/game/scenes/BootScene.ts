@@ -7,7 +7,15 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.makePlayer();
+    this.makeFigure("player", 0); // idle
+    this.makeFigure("player_walk1", 1);
+    this.makeFigure("player_walk2", 2);
+    this.anims.create({
+      key: "walk",
+      frames: [{ key: "player_walk1" }, { key: "player" }, { key: "player_walk2" }, { key: "player" }],
+      frameRate: 8,
+      repeat: -1,
+    });
     this.makeCat();
     this.makeLightMask();
     this.scene.start("entrance");
@@ -29,7 +37,8 @@ export class BootScene extends Phaser.Scene {
     this.textures.addCanvas("lightmask", canvas);
   }
 
-  private makePlayer(): void {
+  /** Draws the little figure. phase 0 = standing, 1 & 2 = the two walk strides. */
+  private makeFigure(key: string, phase: number): void {
     const g = this.make.graphics({ x: 0, y: 0 }, false);
     const px = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
@@ -51,24 +60,30 @@ export class BootScene extends Phaser.Scene {
     px(3, 4, 6, 3, skin);
     px(4, 5, 1, 1, 0x2a2320);
     px(7, 5, 1, 1, 0x2a2320);
-    px(4, 6, 4, 1, skin); // (keep cheeks)
+    px(4, 6, 4, 1, skin);
     // Neck.
     px(5, 7, 2, 1, skin);
-    // Shirt + collar + sleeves + hands.
+    // Shirt + collar + sleeves.
     px(2, 8, 8, 4, shirt);
     px(2, 8, 8, 1, shirtDark); // collar line
     px(1, 9, 1, 3, shirtDark); // left sleeve
     px(10, 9, 1, 3, shirtDark); // right sleeve
-    px(1, 12, 1, 1, skin); // left hand
-    px(10, 12, 1, 1, skin); // right hand
-    // Pants (two legs).
-    px(3, 12, 2, 3, pants);
-    px(7, 12, 2, 3, pants);
-    // Shoes.
-    px(3, 15, 2, 1, shoes);
-    px(7, 15, 2, 1, shoes);
 
-    g.generateTexture("player", 12, 16);
+    // Hands swing with the stride.
+    const lHand = phase === 1 ? 13 : phase === 2 ? 11 : 12;
+    const rHand = phase === 1 ? 11 : phase === 2 ? 13 : 12;
+    px(1, lHand, 1, 1, skin);
+    px(10, rHand, 1, 1, skin);
+
+    // Legs + shoes: one steps while the other lifts.
+    const lLeg = phase === 1 ? 3 : phase === 2 ? 2 : 3; // left leg height
+    const rLeg = phase === 1 ? 2 : phase === 2 ? 3 : 3; // right leg height
+    px(3, 12, 2, lLeg, pants);
+    px(7, 12, 2, rLeg, pants);
+    px(3, 12 + lLeg, 2, 1, shoes);
+    px(7, 12 + rLeg, 2, 1, shoes);
+
+    g.generateTexture(key, 12, 16);
     g.destroy();
   }
 

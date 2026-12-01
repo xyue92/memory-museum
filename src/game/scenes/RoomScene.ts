@@ -220,6 +220,16 @@ export abstract class RoomScene extends Phaser.Scene {
       body.setVelocity(0, 0);
     }
 
+    // Walk animation + facing.
+    if (Math.abs(body.velocity.x) > 1 || Math.abs(body.velocity.y) > 1) {
+      if (!this.player.anims.isPlaying) this.player.play("walk");
+      if (body.velocity.x < -1) this.player.setFlipX(true);
+      else if (body.velocity.x > 1) this.player.setFlipX(false);
+    } else {
+      this.player.stop();
+      this.player.setTexture("player");
+    }
+
     this.updatePrompt();
     this.checkDoors();
   }
