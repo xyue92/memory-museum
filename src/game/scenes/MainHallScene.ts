@@ -64,7 +64,7 @@ export class MainHallScene extends RoomScene {
 
     place(68, 34, (c) => this.drawWindow(gfx(c))); // wall-hung → centre pivot
     place(160, 80, (c) => this.drawFireplace(gfx(c), c));
-    place(160, 14, (c) => this.drawWallPhotos(gfx(c))); // hung on the wall above the fireplace
+    place(160, 22, (c) => this.drawWallPhotos(gfx(c))); // hung on the wall above the fireplace
     place(292, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right
     place(11, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left
     place(236, 84, (c) => this.drawTV(gfx(c), c));
@@ -207,32 +207,36 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(0x3a2a20, 1);
       g.fillRect(cx - 1, topY - 5, 2, 2); // nail
     };
+    // Staggered heights: centre highest, left lowest, right in between.
+    const lT = 16; // left frame top
+    const cT = 9; // centre frame top
+    const rT = 13; // right frame top
     // Left — a little landscape.
-    r(118, 9, 20, 12, 0x5a7a9a);
-    r(120, 11, 16, 8, WARM.cream);
-    r(121, 12, 14, 4, 0x9fd0e8);
-    r(121, 16, 14, 3, 0x6a9a55);
+    r(118, lT, 20, 12, 0x5a7a9a);
+    r(120, lT + 2, 16, 8, WARM.cream);
+    r(121, lT + 3, 14, 4, 0x9fd0e8);
+    r(121, lT + 7, 14, 3, 0x6a9a55);
     g.fillStyle(0xfff2c0, 1);
-    g.fillCircle(132, 13, 2);
-    hook(128, 9, 121, 135);
+    g.fillCircle(132, lT + 4, 2);
+    hook(128, lT, 121, 135);
     // Centre — an arched portrait.
     g.fillStyle(0xb08968, 1);
-    g.fillTriangle(142, 11, 166, 11, 154, 6);
-    r(142, 9, 24, 12, 0xb08968);
-    r(144, 11, 20, 8, WARM.cream);
-    r(145, 12, 18, 7, 0xe9d9c3);
+    g.fillTriangle(142, cT + 2, 166, cT + 2, 154, cT - 3);
+    r(142, cT, 24, 12, 0xb08968);
+    r(144, cT + 2, 20, 8, WARM.cream);
+    r(145, cT + 3, 18, 7, 0xe9d9c3);
     g.fillStyle(0x6e4e3a, 1);
-    g.fillCircle(154, 15, 2);
-    r(151, 17, 7, 3, 0x6e4e3a);
-    hook(154, 6, 146, 162);
+    g.fillCircle(154, cT + 6, 2);
+    r(151, cT + 8, 7, 3, 0x6e4e3a);
+    hook(154, cT - 3, 146, 162);
     // Right — a keepsake photo.
-    r(170, 9, 20, 12, 0xc07a95);
-    r(172, 11, 16, 8, WARM.cream);
-    r(173, 12, 14, 7, 0xf2c3d2);
+    r(170, rT, 20, 12, 0xc07a95);
+    r(172, rT + 2, 16, 8, WARM.cream);
+    r(173, rT + 3, 14, 7, 0xf2c3d2);
     g.fillStyle(0xffffff, 1);
-    g.fillCircle(180, 14, 2);
-    r(178, 15, 5, 3, 0xffffff);
-    hook(180, 9, 172, 188);
+    g.fillCircle(180, rT + 5, 2);
+    r(178, rT + 6, 5, 3, 0xffffff);
+    hook(180, rT, 172, 188);
   }
 
   private drawFireplace(g: Phaser.GameObjects.Graphics, box: Phaser.GameObjects.Container): void {
