@@ -69,13 +69,13 @@ export class MainHallScene extends RoomScene {
     place(236, 84, (c) => this.drawTV(gfx(c), c));
     place(42, 131, (c) => {
       this.drawGramophone(gfx(c), 26, 88);
-      this.addMusicBars(c, 48, 66);
+      this.addMusicBars(c, 50, 74); // lower, closer to the horn
     });
     place(160, 154, (c) => this.drawSofa(gfx(c)));
     place(160, 96, (c) => this.drawCoffeeTable(gfx(c))); // above the sofa, toward the fireplace
     place(278, 120, (c) => this.drawSideTable(gfx(c)));
     place(240, 152, (c) => this.drawLamp(gfx(c), c));
-    place(80, 152, (c) => this.drawPlant(gfx(c), 68, 152));
+    place(100, 152, (c) => this.drawPlant(gfx(c), 88, 152)); // right, closer to the sofa
 
     this.addLighting();
 
