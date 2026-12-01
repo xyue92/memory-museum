@@ -69,7 +69,7 @@ export class MainHallScene extends RoomScene {
     place(236, 84, (c) => this.drawTV(gfx(c), c));
     place(42, 131, (c) => {
       this.drawGramophone(gfx(c), 26, 88);
-      this.addMusicBars(c, 40, 74); // lower + left, by the horn
+      this.addMusicBars(c, 40, 80); // by the horn, a little lower
     });
     place(160, 154, (c) => this.drawSofa(gfx(c)));
     place(160, 96, (c) => this.drawCoffeeTable(gfx(c))); // above the sofa, toward the fireplace
@@ -359,7 +359,7 @@ export class MainHallScene extends RoomScene {
   private addMusicBars(box: Phaser.GameObjects.Container, x: number, baseY: number): void {
     for (let i = 0; i < 2; i++) {
       const note = this.add.container(x + i * 7, baseY);
-      const h = 9 + i * 2;
+      const h = 6 + i * 2;
       const stem = this.add.rectangle(0, 0, 2, h, 0xfdf6e3).setOrigin(0.5, 1); // vertical
       const topBar = this.add.rectangle(0, -h, 5, 2, 0xfdf6e3).setOrigin(0, 1); // horizontal, on top
       note.add([stem, topBar]);
