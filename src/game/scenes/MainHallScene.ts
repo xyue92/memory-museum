@@ -55,7 +55,7 @@ export class MainHallScene extends RoomScene {
     this.drawSideTable(furn);
     this.drawLamp(furn);
     this.drawGramophone(furn, 26, 88); // upper-left corner, by the wall
-    this.addMusicBars(58, 69); // bouncing "now playing" notes above the horn
+    this.addMusicBars(48, 66); // bouncing "now playing" notes, up-left of the horn
     this.drawPlant(furn, 68, 152); // lower-right of the gramophone, clear of the sofa
 
     // Dust motes drifting in the window light.
@@ -237,41 +237,41 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    // Small cabinet (TV stand) underneath.
-    r(214, 70, 44, 16, 0x8a5a30);
-    r(214, 70, 44, 2, 0xa9763f); // top highlight
-    r(235, 72, 1, 12, 0x6e4428); // centre seam
-    r(222, 77, 3, 3, WARM.fire); // knobs
-    r(247, 77, 3, 3, WARM.fire);
-    r(216, 86, 4, 4, WARM.woodDark); // legs
-    r(252, 86, 4, 4, WARM.woodDark);
+    // Cabinet (TV stand) underneath — a touch wider than the TV.
+    r(210, 64, 52, 16, 0x8a5a30);
+    r(210, 64, 52, 2, 0xa9763f); // top highlight
+    r(235, 66, 1, 12, 0x6e4428); // centre seam
+    r(220, 71, 3, 3, WARM.fire); // knobs
+    r(250, 71, 3, 3, WARM.fire);
+    r(214, 80, 4, 4, WARM.woodDark); // legs
+    r(254, 80, 4, 4, WARM.woodDark);
     // TV body.
-    r(214, 44, 46, 26, 0x8a5a30);
-    r(214, 44, 46, 2, 0xa9763f);
+    r(214, 38, 46, 26, 0x8a5a30);
+    r(214, 38, 46, 2, 0xa9763f);
     // Screen bezel + content (a small green broadcast scene).
-    r(216, 46, 36, 22, 0x2f3a2e);
-    r(218, 48, 32, 18, 0x5f8f6a);
-    r(218, 48, 32, 6, 0x86b884); // sky band
+    r(216, 40, 36, 22, 0x2f3a2e);
+    r(218, 42, 32, 18, 0x5f8f6a);
+    r(218, 42, 32, 6, 0x86b884); // sky band
     g.fillStyle(0x5a8f5a, 1);
-    g.fillTriangle(221, 60, 237, 60, 229, 50); // hills
+    g.fillTriangle(221, 54, 237, 54, 229, 44); // hills
     g.fillStyle(0x6f9e6a, 1);
-    g.fillTriangle(233, 60, 249, 60, 241, 52);
-    r(218, 60, 32, 6, 0x487a48); // ground
+    g.fillTriangle(233, 54, 249, 54, 241, 46);
+    r(218, 54, 32, 6, 0x487a48); // ground
     g.fillStyle(0xdfeacc, 1);
-    g.fillCircle(226, 57, 1.5); // a little figure
+    g.fillCircle(226, 51, 1.5); // a little figure
     g.lineStyle(1, 0x12241a, 0.18); // faint scanlines
-    for (let yy = 49; yy < 66; yy += 3) g.lineBetween(218, yy, 250, yy);
+    for (let yy = 43; yy < 60; yy += 3) g.lineBetween(218, yy, 250, yy);
     // Side control knobs.
+    r(253, 42, 4, 4, 0xd9a441);
     r(253, 48, 4, 4, 0xd9a441);
-    r(253, 54, 4, 4, 0xd9a441);
-    r(253, 60, 4, 4, WARM.fire);
+    r(253, 54, 4, 4, WARM.fire);
     // Antennae.
     g.lineStyle(1, WARM.metal, 1);
-    g.lineBetween(234, 44, 226, 34);
-    g.lineBetween(236, 44, 244, 34);
+    g.lineBetween(234, 38, 226, 28);
+    g.lineBetween(236, 38, 244, 28);
     // A soft scanline sweeping down the screen (the set is on).
-    const scan = this.add.rectangle(234, 48, 32, 1, 0xffffff, 0.22).setOrigin(0.5, 0).setDepth(4);
-    this.tweens.add({ targets: scan, y: 65, duration: 1700, repeat: -1, ease: "Linear" });
+    const scan = this.add.rectangle(234, 42, 32, 1, 0xffffff, 0.22).setOrigin(0.5, 0).setDepth(4);
+    this.tweens.add({ targets: scan, y: 59, duration: 1700, repeat: -1, ease: "Linear" });
   }
 
   // --- Floor furniture ------------------------------------------------------
@@ -294,15 +294,16 @@ export class MainHallScene extends RoomScene {
     g.fillCircle(x + 13, y + 7, 1.5);
     g.lineStyle(1, 0xc89a50, 1);
     g.lineBetween(x + 13, y + 7, x + 24, y + 2); // tonearm
-    // Brass horn: three vertical bars, left → right, each taller than the last.
-    const bar = (bx: number, h: number) => {
-      r(bx, y + 1 - h, 4, h, 0xc89a50);
-      r(bx + 1, y + 1 - h, 1, h, 0xe8c070); // highlight stripe
-      r(bx, y + 1 - h, 4, 1, 0xf3d79a); // top rim
+    // Brass horn: three vertical bars flaring to the right — tops rise, bottoms
+    // step down (bottoms not level), so it reads as an opening horn.
+    const bar = (bx: number, bottomY: number, h: number) => {
+      r(bx, bottomY - h, 4, h, 0xc89a50);
+      r(bx + 1, bottomY - h, 1, h, 0xe8c070); // highlight stripe
+      r(bx, bottomY - h, 4, 1, 0xf3d79a); // top rim
     };
-    bar(x + 20, 8); // left (shortest)
-    bar(x + 24, 12); // middle
-    bar(x + 28, 16); // right (tallest)
+    bar(x + 20, y + 1, 8); // left (shortest, highest bottom)
+    bar(x + 24, y + 3, 12); // middle
+    bar(x + 28, y + 5, 16); // right (tallest, lowest bottom)
   }
 
   /** Two little equalizer bars bouncing above the gramophone horn. */
