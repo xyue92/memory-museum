@@ -33,12 +33,16 @@ export class ZoneScene extends RoomScene {
   /** Where to land in the main hall — just inside the door this zone uses. */
   private mainDoorSpawn(): { spawnCol: number; spawnRow: number } {
     switch (this.zone) {
+      case "object":
+        return { spawnCol: 1, spawnRow: 5 }; // in front of wood door ①
       case "catchphrase":
-        return { spawnCol: 17, spawnRow: 5 }; // just below the wood door ②
+        return { spawnCol: 17, spawnRow: 5 }; // in front of wood door ②
       case "sound":
-        return { spawnCol: 1, spawnRow: 7 }; // just inside the teal door ③
+        return { spawnCol: 1, spawnRow: 7 }; // inside the teal door ③
+      case "letter":
+        return { spawnCol: COLS - 2, spawnRow: 7 }; // inside the teal door ④
       default:
-        return { spawnCol: 10, spawnRow: ROWS - 2 }; // fallback: the entrance doormat
+        return { spawnCol: 10, spawnRow: ROWS - 2 };
     }
   }
 

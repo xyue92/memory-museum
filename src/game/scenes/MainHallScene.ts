@@ -27,9 +27,11 @@ export class MainHallScene extends RoomScene {
       // Border + the whole back-wall band are walls; doors punch the openings.
       isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1 || (r >= 1 && r <= 4),
       doors: [
-        { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 10, spawnRow: ROWS - 2 }, // → hallway (at its door)
-        { col: 0, row: 7, to: "zone:sound", spawnCol: 10, spawnRow: ROWS - 2 }, // → record room (at its door)
-        { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance (at its door)
+        { col: 1, row: 4, to: "zone:object", spawnCol: 10, spawnRow: ROWS - 2 }, // wood ① → attic
+        { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 10, spawnRow: ROWS - 2 }, // wood ② → hallway
+        { col: 0, row: 7, to: "zone:sound", spawnCol: 10, spawnRow: ROWS - 2 }, // teal ③ → record room
+        { col: COLS - 1, row: 7, to: "zone:letter", spawnCol: 10, spawnRow: ROWS - 2 }, // teal ④ → post office
+        { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance
       ],
       interactables: [
         { col: 10, row: 5, icon: WARM.fire, onInteract: () => gameBus.emit({ type: "fireplace:open" }) }, // hearth
@@ -65,8 +67,10 @@ export class MainHallScene extends RoomScene {
     place(68, 34, (c) => this.drawWindow(gfx(c))); // wall-hung → centre pivot
     place(160, 80, (c) => this.drawFireplace(gfx(c), c));
     place(170, 50, (c) => this.drawWallPhotos(gfx(c))); // hung on the wall above the fireplace
-    place(292, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right
-    place(11, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left
+    place(20, 80, (c) => this.drawWoodDoor(gfx(c), 0)); // ① left → attic
+    place(292, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right → hallway
+    place(11, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left → record room
+    place(309, 152, (c) => this.drawTealDoor(gfx(c), 298)); // ④ right → post office
     place(236, 84, (c) => this.drawTV(gfx(c), c));
     place(42, 131, (c) => {
       this.drawGramophone(gfx(c), 26, 88);
