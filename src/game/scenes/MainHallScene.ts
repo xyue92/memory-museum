@@ -101,16 +101,16 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    r(54, 12, 52, 44, WARM.woodDark); // frame
-    this.drawWindowScene(g, 58, 16, 44, 36); // distant view through the glass
-    r(78, 16, 4, 36, WARM.woodDark); // mullion (vertical)
-    r(58, 32, 44, 3, WARM.woodDark); // mullion (horizontal)
-    r(52, 54, 56, 4, WARM.wood); // sill
-    r(50, 10, 6, 48, WARM.rugDark); // curtains
-    r(104, 10, 6, 48, WARM.rugDark);
+    r(42, 12, 52, 44, WARM.woodDark); // frame
+    this.drawWindowScene(g, 46, 16, 44, 36); // distant view through the glass
+    r(66, 16, 4, 36, WARM.woodDark); // mullion (vertical)
+    r(46, 32, 44, 3, WARM.woodDark); // mullion (horizontal)
+    r(40, 54, 56, 4, WARM.wood); // sill
+    r(38, 10, 6, 48, WARM.rugDark); // curtains
+    r(92, 10, 6, 48, WARM.rugDark);
     g.fillStyle(0x4f7a3f, 1); // sill plants
-    g.fillTriangle(62, 54, 70, 54, 66, 44);
-    g.fillTriangle(90, 54, 98, 54, 94, 44);
+    g.fillTriangle(50, 54, 58, 54, 54, 44);
+    g.fillTriangle(78, 54, 86, 54, 82, 44);
   }
 
   /** A tiny distant landscape seen through the window, tinted by local time. */
@@ -153,56 +153,60 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    // Mantel shelf.
-    r(110, 16, 100, 5, WARM.wood);
-    r(110, 16, 100, 1, WARM.woodLight);
-
+    const mantelY = 24; // moved down to give the photos room at the top
     // Three clear framed photos above the mantel.
     // Left — a little landscape.
-    r(118, 2, 20, 14, 0x5a7a9a); // blue frame
-    r(120, 4, 16, 10, WARM.cream); // mat
-    r(121, 5, 14, 5, 0x9fd0e8); // sky
-    r(121, 10, 14, 3, 0x6a9a55); // hill
+    r(118, 10, 20, 14, 0x5a7a9a); // blue frame
+    r(120, 12, 16, 10, WARM.cream); // mat
+    r(121, 13, 14, 5, 0x9fd0e8); // sky
+    r(121, 18, 14, 3, 0x6a9a55); // hill
     g.fillStyle(0xfff2c0, 1);
-    g.fillCircle(132, 7, 2); // sun
+    g.fillCircle(132, 15, 2); // sun
     // Centre — an arched portrait.
     g.fillStyle(0xb08968, 1);
-    g.fillTriangle(142, 4, 166, 4, 154, -3); // arched top
-    r(142, 2, 24, 14, 0xb08968); // tan frame
-    r(144, 4, 20, 10, WARM.cream); // mat
-    r(145, 5, 18, 8, 0xe9d9c3); // photo ground
+    g.fillTriangle(142, 12, 166, 12, 154, 5); // arched top
+    r(142, 10, 24, 14, 0xb08968); // tan frame
+    r(144, 12, 20, 10, WARM.cream); // mat
+    r(145, 13, 18, 8, 0xe9d9c3); // photo ground
     g.fillStyle(0x6e4e3a, 1);
-    g.fillCircle(154, 9, 3); // head
-    r(150, 11, 9, 3, 0x6e4e3a); // shoulders
+    g.fillCircle(154, 17, 3); // head
+    r(150, 19, 9, 3, 0x6e4e3a); // shoulders
     // Right — a keepsake photo.
-    r(170, 2, 20, 14, 0xc07a95); // pink frame
-    r(172, 4, 16, 10, WARM.cream); // mat
-    r(173, 5, 14, 8, 0xf2c3d2); // warm ground
+    r(170, 10, 20, 14, 0xc07a95); // pink frame
+    r(172, 12, 16, 10, WARM.cream); // mat
+    r(173, 13, 14, 8, 0xf2c3d2); // warm ground
     g.fillStyle(0xffffff, 1);
-    g.fillCircle(180, 8, 2); // a pale figure
-    r(178, 9, 5, 4, 0xffffff);
+    g.fillCircle(180, 16, 2); // a pale figure
+    r(178, 17, 5, 4, 0xffffff);
 
     // Fresh flowers on each end of the mantel.
-    this.drawFlowers(g, 110);
-    this.drawFlowers(g, 194);
-    // Brick surround + firebox.
-    r(118, 20, 84, 56, WARM.mortar);
-    r(124, 24, 72, 50, WARM.wallBrick);
+    this.drawFlowers(g, 110, 19);
+    this.drawFlowers(g, 194, 19);
+
+    // Mantel shelf.
+    r(108, mantelY, 104, 6, WARM.wood);
+    r(108, mantelY, 104, 1, WARM.woodLight);
+
+    // Taller brick surround + firebox, base standing on the floor.
+    r(118, mantelY + 6, 84, 62, WARM.mortar); // y30-92
+    r(124, mantelY + 10, 72, 54, WARM.wallBrick); // y34-88
     g.lineStyle(1, WARM.mortar, 0.6);
-    for (let y = 28; y < 74; y += 8) g.lineBetween(124, y, 196, y);
-    r(134, 34, 52, 40, 0x241209); // firebox
-    r(126, 74, 68, 6, WARM.woodDark); // hearth
+    for (let yy = mantelY + 16; yy < mantelY + 60; yy += 8) g.lineBetween(124, yy, 196, yy);
+    r(134, mantelY + 20, 52, 46, 0x241209); // firebox y44-90
+    r(126, mantelY + 64, 68, 6, WARM.woodDark); // hearth y88-94
+
     // Flickering fire + glow.
-    const glow = this.add.ellipse(160, 60, 120, 70, WARM.fire, 0.26).setDepth(2);
+    const base = mantelY + 62; // y86
+    const glow = this.add.ellipse(160, base - 20, 124, 80, WARM.fire, 0.26).setDepth(2);
     this.tweens.add({ targets: glow, alpha: 0.4, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     const fire = this.add.graphics().setDepth(4);
     const drawFire = (s: number) => {
       fire.clear();
       fire.fillStyle(WARM.fire, 1);
-      fire.fillTriangle(140, 72, 160, 72, 150, 72 - 22 * s);
-      fire.fillTriangle(154, 72, 176, 72, 166, 72 - 26 * s);
+      fire.fillTriangle(138, base, 160, base, 149, base - 26 * s);
+      fire.fillTriangle(154, base, 178, base, 166, base - 30 * s);
       fire.fillStyle(WARM.fireHot, 1);
-      fire.fillTriangle(150, 72, 164, 72, 157, 72 - 14 * s);
+      fire.fillTriangle(150, base, 166, base, 158, base - 16 * s);
     };
     drawFire(1);
     this.tweens.addCounter({
@@ -211,21 +215,21 @@ export class MainHallScene extends RoomScene {
     });
   }
 
-  /** A small pot of colourful flowers for the mantel. */
-  private drawFlowers(g: Phaser.GameObjects.Graphics, cx: number): void {
+  /** A small pot of colourful flowers for the mantel (pot top at potTop). */
+  private drawFlowers(g: Phaser.GameObjects.Graphics, cx: number, potTop: number): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    r(cx + 1, 11, 7, 5, 0xb5673a); // pot
-    r(cx + 1, 11, 7, 1, 0xc87a46); // rim
+    r(cx + 1, potTop, 7, 5, 0xb5673a); // pot
+    r(cx + 1, potTop, 7, 1, 0xc87a46); // rim
     g.fillStyle(0x4f8a43, 1); // stems
-    r(cx + 2, 6, 1, 6, 0x4f8a43);
-    r(cx + 4, 4, 1, 8, 0x4f8a43);
-    r(cx + 6, 6, 1, 6, 0x4f8a43);
-    r(cx + 1, 4, 3, 3, 0xef9fb0); // pink bloom
-    r(cx + 3, 2, 3, 3, 0xf2d06a); // yellow bloom
-    r(cx + 5, 4, 3, 3, 0x6fc2c2); // teal bloom
+    r(cx + 2, potTop - 6, 1, 6, 0x4f8a43);
+    r(cx + 4, potTop - 8, 1, 8, 0x4f8a43);
+    r(cx + 6, potTop - 6, 1, 6, 0x4f8a43);
+    r(cx + 1, potTop - 8, 3, 3, 0xef9fb0); // pink bloom
+    r(cx + 3, potTop - 10, 3, 3, 0xf2d06a); // yellow bloom
+    r(cx + 5, potTop - 8, 3, 3, 0x6fc2c2); // teal bloom
   }
 
   private drawTV(g: Phaser.GameObjects.Graphics): void {
