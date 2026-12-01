@@ -58,8 +58,8 @@ export class MainHallScene extends RoomScene {
     this.drawCoffeeTable(furn);
     this.drawSideTable(furn);
     this.drawLamp(furn);
-    this.drawPlant(furn, 40, 134); // left, clear of the sofa
-    this.drawGramophone(furn, 16, 98); // top-left of the plant
+    this.drawGramophone(furn, 26, 88); // upper-left corner, by the wall
+    this.drawPlant(furn, 68, 152); // lower-right of the gramophone, clear of the sofa
 
     // Dust motes drifting in the window light.
     for (const [mx, my] of [[80, 50], [94, 62], [70, 70]] as const) {
@@ -187,20 +187,23 @@ export class MainHallScene extends RoomScene {
       g.fillRect(xx, yy, w, h);
     };
     // Cabinet + legs.
-    r(x, y + 9, 26, 3, 0x5e432e); // top edge
-    r(x, y + 10, 26, 15, 0x4a3326); // body
-    r(x + 2, y + 25, 4, 6, 0x2a1d14); // legs
-    r(x + 20, y + 25, 4, 6, 0x2a1d14);
-    // Record box on top + turntable disc.
-    r(x + 3, y + 1, 20, 9, 0x1c1c22);
+    r(x - 2, y + 12, 38, 4, 0x5e432e); // top edge
+    r(x - 2, y + 16, 38, 20, 0x4a3326); // body
+    r(x + 2, y + 36, 5, 7, 0x2a1d14); // legs
+    r(x + 27, y + 36, 5, 7, 0x2a1d14);
+    // Record box on top + turntable disc + tonearm.
+    r(x + 2, y, 30, 13, 0x1c1c22);
+    r(x + 2, y, 30, 2, 0x2e2e36); // lid highlight
     g.fillStyle(0x3a3a42, 1);
-    g.fillCircle(x + 10, y + 5, 3);
+    g.fillCircle(x + 13, y + 7, 4);
     g.fillStyle(0xd9a441, 1);
-    g.fillCircle(x + 10, y + 5, 1);
+    g.fillCircle(x + 13, y + 7, 1.5);
+    g.lineStyle(1, 0xc89a50, 1);
+    g.lineBetween(x + 13, y + 7, x + 24, y + 2); // tonearm
     // Brass horn, bell opening up-right.
-    r(x + 18, y - 2, 3, 7, 0xc89a50); // neck
+    r(x + 26, y - 4, 4, 9, 0xc89a50); // neck
     g.fillStyle(0xe8c070, 1);
-    g.fillTriangle(x + 19, y - 2, x + 31, y - 13, x + 31, y - 1); // bell
+    g.fillTriangle(x + 28, y - 4, x + 44, y - 18, x + 44, y - 2); // bell
   }
 
   private drawSofa(g: Phaser.GameObjects.Graphics): void {
