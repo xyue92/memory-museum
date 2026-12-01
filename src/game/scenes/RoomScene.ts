@@ -26,6 +26,7 @@ export interface RoomConfig {
   doors: Door[];
   interactables: Interactable[];
   tod?: TimeOfDay; // force a mood (e.g. Night Post Office is always dark)
+  drawMarkers?: boolean; // default true; set false when the scene draws its own furniture
 }
 
 const SPEED = 72;
@@ -93,15 +94,19 @@ export abstract class RoomScene extends Phaser.Scene {
     this.finder.setGrid(grid);
     this.finder.setAcceptableTiles([0]);
 
-    // Doors + interactables as little markers.
-    for (const d of this.cfg.doors) {
-      this.add.rectangle(d.col * TILE, d.row * TILE, TILE, TILE, pal.accent).setOrigin(0, 0).setAlpha(0.9);
+    // Doors + interactables as little markers (unless the scene draws its own).
+    if (this.cfg.drawMarkers !== false) {
+      for (const d of this.cfg.doors) {
+        this.add.rectangle(d.col * TILE, d.row * TILE, TILE, TILE, pal.accent).setOrigin(0, 0).setAlpha(0.9);
+      }
     }
-    for (const it of this.cfg.interactables) {
-      const rect = this.add
-        .rectangle(it.col * TILE + 2, it.row * TILE + 2, TILE - 4, TILE - 4, it.icon)
-        .setOrigin(0, 0);
-      this.interactableRects.set(`${it.col},${it.row}`, rect);
+    if (this.cfg.drawMarkers !== false) {
+      for (const it of this.cfg.interactables) {
+        const rect = this.add
+          .rectangle(it.col * TILE + 2, it.row * TILE + 2, TILE - 4, TILE - 4, it.icon)
+          .setOrigin(0, 0);
+        this.interactableRects.set(`${it.col},${it.row}`, rect);
+      }
     }
 
     // Player.

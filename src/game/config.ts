@@ -29,9 +29,30 @@ export const TINTS: Record<TimeOfDay, { color: number; alpha: number }> = {
 /** Base palette per room — floor / wall / accent. Sub-halls recolour one tileset. */
 export const ROOM_PALETTE: Record<string, { floor: number; wall: number; accent: number }> = {
   entrance: { floor: 0x6d5844, wall: 0x3c2f26, accent: 0xe0a85a },
-  main: { floor: 0x8a6a4a, wall: 0x4a382a, accent: 0xe8b765 }, // warm-light living room
+  main: { floor: 0xc98b55, wall: 0x8a5a30, accent: 0xe8b765 }, // warm-light living room (concept)
   object: { floor: 0x7a5a38, wall: 0x45321f, accent: 0xd79a3e }, // attic amber
   catchphrase: { floor: 0x8fae8a, wall: 0x5c7a56, accent: 0xf2e6a8 }, // mint / cream, brightest
   sound: { floor: 0x2e2a4a, wall: 0x1d1a33, accent: 0xff8a4c }, // deep blue / purple / orange
   letter: { floor: 0x1f2a3a, wall: 0x141c28, accent: 0xaecbe0 }, // darkest, moon-white
 };
+
+/** Concept-art palette for the main hall (暖光客厅). */
+export const WARM = {
+  wallBrick: 0xc99a5e,
+  mortar: 0xa9793f,
+  cream: 0xebd3a6,
+  floorWood: 0xc98b55,
+  floorPlank: 0xb87c48,
+  rug: 0xc4503a,
+  rugDark: 0x9b3b2b,
+  sofa: 0x3f6e78,
+  sofaDark: 0x335860,
+  fire: 0xff8a2e,
+  fireHot: 0xffd27a,
+  dusk: 0xe98b5b,
+  night: 0x1f2b44,
+  woodDark: 0x6e4428,
+  wood: 0x8a5a30,
+  woodLight: 0xa9763f,
+  metal: 0x4a4a52,
+} as const;
