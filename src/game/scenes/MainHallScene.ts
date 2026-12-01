@@ -407,11 +407,11 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    r(238, 96, 4, 52, WARM.metal); // pole
+    r(238, 94, 4, 54, WARM.metal); // pole
     r(236, 148, 8, 4, WARM.metal); // base
-    g.fillStyle(WARM.cream, 1);
-    g.fillTriangle(228, 96, 252, 96, 240, 82); // shade
-    const glow = this.add.ellipse(240, 102, 46, 40, WARM.fireHot, 0.18);
+    r(231, 82, 18, 5, 0xf3d79a); // shade — top square (lighter)
+    r(228, 87, 24, 8, WARM.cream); // shade — lower square (wider)
+    const glow = this.add.ellipse(240, 100, 46, 40, WARM.fireHot, 0.18);
     box.add(glow);
   }
 
