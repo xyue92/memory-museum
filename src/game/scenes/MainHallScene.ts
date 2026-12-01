@@ -32,7 +32,7 @@ export class MainHallScene extends RoomScene {
       interactables: [
         { col: 10, row: 5, icon: WARM.fire, onInteract: () => gameBus.emit({ type: "fireplace:open" }) }, // hearth
         { col: 10, row: 7, icon: WARM.sofa, onInteract: () => gameBus.emit({ type: "daydream", on: true }) }, // sofa
-        { col: 10, row: 9, icon: WARM.cream, onInteract: () => gameBus.emit({ type: "guestbook:open" }) }, // coffee-table card (side table is decorative)
+        { col: 10, row: 6, icon: WARM.cream, onInteract: () => gameBus.emit({ type: "guestbook:open" }) }, // coffee-table card (above the sofa)
       ],
     };
   }
@@ -70,7 +70,7 @@ export class MainHallScene extends RoomScene {
       this.addMusicBars(c, 48, 66);
     });
     place(160, 154, (c) => this.drawSofa(gfx(c)));
-    place(167, 166, (c) => this.drawCoffeeTable(gfx(c)));
+    place(160, 96, (c) => this.drawCoffeeTable(gfx(c))); // above the sofa, toward the fireplace
     place(278, 120, (c) => this.drawSideTable(gfx(c)));
     place(240, 152, (c) => this.drawLamp(gfx(c), c));
     place(80, 152, (c) => this.drawPlant(gfx(c), 68, 152));
@@ -378,16 +378,16 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    r(140, 158, 4, 8, WARM.woodDark); // legs
-    r(176, 158, 4, 8, WARM.woodDark);
+    r(146, 90, 4, 6, WARM.woodDark); // legs
+    r(174, 90, 4, 6, WARM.woodDark);
     g.fillStyle(WARM.woodDark, 1);
-    g.fillEllipse(160, 156, 56, 17); // table rim
+    g.fillEllipse(160, 90, 56, 16); // table rim
     g.fillStyle(WARM.wood, 1);
-    g.fillEllipse(160, 154, 50, 13); // top
+    g.fillEllipse(160, 88, 50, 13); // top
     g.fillStyle(WARM.woodLight, 0.55);
-    g.fillEllipse(158, 152, 34, 7); // sheen
-    r(150, 148, 11, 6, WARM.cream); // guest card
-    r(164, 149, 9, 5, 0x9b6b4a); // a little book
+    g.fillEllipse(158, 86, 34, 7); // sheen
+    r(150, 82, 11, 6, WARM.cream); // guest card
+    r(164, 83, 9, 5, 0x9b6b4a); // a little book
   }
 
   private drawSideTable(g: Phaser.GameObjects.Graphics): void {
