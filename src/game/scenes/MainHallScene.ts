@@ -240,8 +240,8 @@ export class MainHallScene extends RoomScene {
       r(bx, y + 1 - h, 4, 1, 0xf3d79a); // top rim
     };
     bar(x + 20, 8); // left (shortest)
-    bar(x + 25, 12); // middle
-    bar(x + 30, 16); // right (tallest)
+    bar(x + 24, 12); // middle
+    bar(x + 28, 16); // right (tallest)
   }
 
   /** Two little equalizer bars bouncing above the gramophone horn. */
