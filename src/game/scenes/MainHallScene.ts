@@ -64,6 +64,7 @@ export class MainHallScene extends RoomScene {
 
     place(68, 34, (c) => this.drawWindow(gfx(c))); // wall-hung → centre pivot
     place(160, 80, (c) => this.drawFireplace(gfx(c), c));
+    place(160, 14, (c) => this.drawWallPhotos(gfx(c))); // hung on the wall above the fireplace
     place(292, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right
     place(11, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left
     place(236, 84, (c) => this.drawTV(gfx(c), c));
@@ -193,36 +194,54 @@ export class MainHallScene extends RoomScene {
     r(gx, horizon, gw, gy + gh - horizon, pal.ground);
   }
 
+  /** Three framed photos hung on the wall above the fireplace (with hooks). */
+  private drawWallPhotos(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    const hook = (cx: number, topY: number, fx0: number, fx1: number) => {
+      g.lineStyle(1, 0x6e4e3a, 0.9);
+      g.lineBetween(fx0, topY, cx, topY - 4);
+      g.lineBetween(fx1, topY, cx, topY - 4);
+      g.fillStyle(0x3a2a20, 1);
+      g.fillRect(cx - 1, topY - 5, 2, 2); // nail
+    };
+    // Left — a little landscape.
+    r(118, 9, 20, 12, 0x5a7a9a);
+    r(120, 11, 16, 8, WARM.cream);
+    r(121, 12, 14, 4, 0x9fd0e8);
+    r(121, 16, 14, 3, 0x6a9a55);
+    g.fillStyle(0xfff2c0, 1);
+    g.fillCircle(132, 13, 2);
+    hook(128, 9, 121, 135);
+    // Centre — an arched portrait.
+    g.fillStyle(0xb08968, 1);
+    g.fillTriangle(142, 11, 166, 11, 154, 6);
+    r(142, 9, 24, 12, 0xb08968);
+    r(144, 11, 20, 8, WARM.cream);
+    r(145, 12, 18, 7, 0xe9d9c3);
+    g.fillStyle(0x6e4e3a, 1);
+    g.fillCircle(154, 15, 2);
+    r(151, 17, 7, 3, 0x6e4e3a);
+    hook(154, 6, 146, 162);
+    // Right — a keepsake photo.
+    r(170, 9, 20, 12, 0xc07a95);
+    r(172, 11, 16, 8, WARM.cream);
+    r(173, 12, 14, 7, 0xf2c3d2);
+    g.fillStyle(0xffffff, 1);
+    g.fillCircle(180, 14, 2);
+    r(178, 15, 5, 3, 0xffffff);
+    hook(180, 9, 172, 188);
+  }
+
   private drawFireplace(g: Phaser.GameObjects.Graphics, box: Phaser.GameObjects.Container): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    const mantelY = 24; // moved down to give the photos room at the top
-    // Three clear framed photos above the mantel.
-    // Left — a little landscape.
-    r(118, 10, 20, 14, 0x5a7a9a); // blue frame
-    r(120, 12, 16, 10, WARM.cream); // mat
-    r(121, 13, 14, 5, 0x9fd0e8); // sky
-    r(121, 18, 14, 3, 0x6a9a55); // hill
-    g.fillStyle(0xfff2c0, 1);
-    g.fillCircle(132, 15, 2); // sun
-    // Centre — an arched portrait.
-    g.fillStyle(0xb08968, 1);
-    g.fillTriangle(142, 12, 166, 12, 154, 5); // arched top
-    r(142, 10, 24, 14, 0xb08968); // tan frame
-    r(144, 12, 20, 10, WARM.cream); // mat
-    r(145, 13, 18, 8, 0xe9d9c3); // photo ground
-    g.fillStyle(0x6e4e3a, 1);
-    g.fillCircle(154, 17, 3); // head
-    r(150, 19, 9, 3, 0x6e4e3a); // shoulders
-    // Right — a keepsake photo.
-    r(170, 10, 20, 14, 0xc07a95); // pink frame
-    r(172, 12, 16, 10, WARM.cream); // mat
-    r(173, 13, 14, 8, 0xf2c3d2); // warm ground
-    g.fillStyle(0xffffff, 1);
-    g.fillCircle(180, 16, 2); // a pale figure
-    r(178, 17, 5, 4, 0xffffff);
+    const mantelY = 24;
+    // (Framed photos now hang on the wall — see drawWallPhotos.)
 
     // Fresh flowers on each end of the mantel.
     this.drawFlowers(g, 110, 19);
