@@ -57,6 +57,7 @@ export class MainHallScene extends RoomScene {
     this.drawSideTable(furn);
     this.drawLamp(furn);
     this.drawGramophone(furn, 26, 88); // upper-left corner, by the wall
+    this.addMusicBars(60, 68); // bouncing "now playing" bars above the horn
     this.drawPlant(furn, 68, 152); // lower-right of the gramophone, clear of the sofa
 
     // Dust motes drifting in the window light.
@@ -236,6 +237,23 @@ export class MainHallScene extends RoomScene {
     r(x + 26, y - 4, 4, 9, 0xc89a50); // neck
     g.fillStyle(0xe8c070, 1);
     g.fillTriangle(x + 28, y - 4, x + 44, y - 18, x + 44, y - 2); // bell
+  }
+
+  /** Two little equalizer bars bouncing above the gramophone horn. */
+  private addMusicBars(x: number, baseY: number): void {
+    for (let i = 0; i < 2; i++) {
+      const bar = this.add.rectangle(x + i * 5, baseY, 3, 11, 0xfdf6e3).setOrigin(0.5, 1).setDepth(5);
+      bar.scaleY = 0.35;
+      this.tweens.add({
+        targets: bar,
+        scaleY: 1,
+        duration: 300 + i * 90,
+        delay: i * 140,
+        yoyo: true,
+        repeat: -1,
+        ease: "Sine.inOut",
+      });
+    }
   }
 
   private drawSofa(g: Phaser.GameObjects.Graphics): void {
