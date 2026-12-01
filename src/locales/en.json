@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "Memory Museum",
+    "tagline": "A quiet place to keep someone."
+  },
+  "common": {
+    "enter": "Enter",
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "loading": "Loading…"
+  },
+  "topbar": {
+    "language": "Language",
+    "listView": "List view",
+    "sceneView": "Scene view",
+    "mute": "Mute",
+    "unmute": "Unmute"
+  },
+  "entrance": {
+    "title": "Entrance Hall",
+    "signIn": "Sign the visitor book to enter",
+    "hint": "Push the door to begin"
+  },
+  "halls": {
+    "main": "Warm-light Living Room",
+    "object": "Attic Storeroom",
+    "catchphrase": "Hallway of Words",
+    "sound": "Record & Radio Room",
+    "letter": "Night Post Office"
+  },
+  "zones": {
+    "object": "Objects & Stories",
+    "catchphrase": "Catchphrases",
+    "sound": "Sounds",
+    "letter": "Unsent Letters"
+  },
+  "exhibit": {
+    "add": "Add an exhibit",
+    "empty": "Nothing here yet.",
+    "donatedBy": "Donated by {{name}}"
+  },
+  "letter": {
+    "lockedBox": "A locked mailbox",
+    "onlyYou": "Only you can read what you put here."
+  },
+  "closing": {
+    "ask": "Would you like to let this museum rest?"
+  },
+  "consent": {
+    "notice": "Please only add what you have the right to share. For photos and details about other people, ask them first."
+  },
+  "fallback": {
+    "noScene": "The scene couldn't load. You can still browse everything in list view."
+  }
+}

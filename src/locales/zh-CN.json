@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "怀念博物馆",
+    "tagline": "一个安静地留住某个人的地方。"
+  },
+  "common": {
+    "enter": "进入",
+    "back": "返回",
+    "cancel": "取消",
+    "save": "保存",
+    "close": "关闭",
+    "loading": "加载中…"
+  },
+  "topbar": {
+    "language": "语言",
+    "listView": "列表视图",
+    "sceneView": "场景视图",
+    "mute": "静音",
+    "unmute": "取消静音"
+  },
+  "entrance": {
+    "title": "入口门厅",
+    "signIn": "在签到簿上签名以进入",
+    "hint": "推门，开始"
+  },
+  "halls": {
+    "main": "主展厅 · 暖光客厅",
+    "object": "阁楼旧物房",
+    "catchphrase": "对话走廊",
+    "sound": "唱片电台房",
+    "letter": "夜晚邮局"
+  },
+  "zones": {
+    "object": "物件 · 故事",
+    "catchphrase": "口头禅",
+    "sound": "声音",
+    "letter": "未寄出的信"
+  },
+  "exhibit": {
+    "add": "添加展品",
+    "empty": "这里还什么都没有。",
+    "donatedBy": "由 {{name}} 捐赠"
+  },
+  "letter": {
+    "lockedBox": "一个锁着的邮筒",
+    "onlyYou": "只有你能读到你放进来的内容。"
+  },
+  "closing": {
+    "ask": "你想让这座馆休息了吗？"
+  },
+  "consent": {
+    "notice": "请只放你有权分享的内容；涉及他人的照片和信息，请先征得同意。"
+  },
+  "fallback": {
+    "noScene": "场景没能加载。你仍然可以用列表视图浏览全部内容。"
+  }
+}
