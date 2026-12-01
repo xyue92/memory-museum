@@ -5,6 +5,7 @@ import { BootScene } from "./scenes/BootScene";
 import { EntranceScene } from "./scenes/EntranceScene";
 import { MainHallScene } from "./scenes/MainHallScene";
 import { ZoneScene } from "./scenes/ZoneScene";
+import { AtticScene } from "./scenes/AtticScene";
 
 /** Mounts the Phaser game once and tears it down on unmount. */
 export function PhaserGame() {
@@ -28,7 +29,8 @@ export function PhaserGame() {
         BootScene,
         EntranceScene,
         MainHallScene,
-        ...ZONE_KEYS.map((z) => new ZoneScene(z)),
+        new AtticScene(), // zone:object
+        ...ZONE_KEYS.filter((z) => z !== "object").map((z) => new ZoneScene(z)),
       ],
     });
 
