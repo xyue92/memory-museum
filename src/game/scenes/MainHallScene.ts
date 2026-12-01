@@ -34,7 +34,7 @@ export class MainHallScene extends RoomScene {
       interactables: [
         { col: 10, row: 5, icon: WARM.fire, onInteract: () => gameBus.emit({ type: "fireplace:open" }) }, // hearth
         { col: 10, row: 7, icon: WARM.sofa, onInteract: () => gameBus.emit({ type: "daydream", on: true }) }, // sofa
-        { col: 17, row: 6, icon: WARM.cream, onInteract: () => gameBus.emit({ type: "guestbook:open" }) }, // side table card
+        { col: 10, row: 9, icon: WARM.cream, onInteract: () => gameBus.emit({ type: "guestbook:open" }) }, // coffee-table card (side table is decorative)
       ],
     };
   }
@@ -56,6 +56,7 @@ export class MainHallScene extends RoomScene {
     this.drawTV(furn);
     this.drawGramophone(furn);
     this.drawSofa(furn);
+    this.drawCoffeeTable(furn);
     this.drawSideTable(furn);
     this.drawLamp(furn);
     this.drawPlant(furn, 112, 150);
@@ -201,17 +202,45 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    r(100, 108, 120, 6, WARM.wood); // wood top rail
-    r(100, 114, 120, 12, WARM.sofaDark); // backrest
-    r(100, 124, 12, 26, WARM.sofaDark); // left arm
-    r(208, 124, 12, 26, WARM.sofaDark); // right arm
-    r(112, 126, 96, 22, WARM.sofa); // seat
-    for (const cx of [116, 148, 180]) r(cx, 128, 28, 16, WARM.sofaDark); // cushions
-    g.lineStyle(1, WARM.cream, 0.5);
-    g.strokeRect(112, 126, 96, 22); // piping
-    r(190, 128, 16, 14, WARM.dusk); // accent pillow
-    r(108, 148, 6, 6, WARM.woodDark); // legs
-    r(206, 148, 6, 6, WARM.woodDark);
+    const X = 102, Y = 96, Wd = 116;
+    // Tall back cushion (against the wall).
+    r(X, Y, Wd, 18, WARM.sofa);
+    r(X + 6, Y + 2, Wd - 12, 4, WARM.sofaLight); // back highlight
+    // Rounded armrests, standing forward of the back.
+    r(X, Y + 12, 15, 42, WARM.sofaDark);
+    r(X + Wd - 15, Y + 12, 15, 42, WARM.sofaDark);
+    r(X + 3, Y + 14, 9, 7, WARM.sofaLight); // arm top pads
+    r(X + Wd - 12, Y + 14, 9, 7, WARM.sofaLight);
+    // Seat frame + three seat cushions (lighter, with seams).
+    r(X + 15, Y + 18, Wd - 30, 32, WARM.sofaDark);
+    const cw = (Wd - 30 - 8) / 3;
+    for (let i = 0; i < 3; i++) {
+      const cx = X + 17 + i * (cw + 2);
+      r(cx, Y + 22, cw, 24, WARM.sofa);
+      r(cx, Y + 22, cw, 4, WARM.sofaLight);
+    }
+    // Accent throw pillow + wooden feet.
+    r(X + Wd - 34, Y + 24, 16, 16, WARM.dusk);
+    r(X + Wd - 32, Y + 26, 12, 4, 0xf2b98a);
+    r(X + 4, Y + 50, 7, 6, WARM.woodDark);
+    r(X + Wd - 11, Y + 50, 7, 6, WARM.woodDark);
+  }
+
+  private drawCoffeeTable(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(140, 158, 4, 8, WARM.woodDark); // legs
+    r(176, 158, 4, 8, WARM.woodDark);
+    g.fillStyle(WARM.woodDark, 1);
+    g.fillEllipse(160, 156, 56, 17); // table rim
+    g.fillStyle(WARM.wood, 1);
+    g.fillEllipse(160, 154, 50, 13); // top
+    g.fillStyle(WARM.woodLight, 0.55);
+    g.fillEllipse(158, 152, 34, 7); // sheen
+    r(150, 148, 11, 6, WARM.cream); // guest card
+    r(164, 149, 9, 5, 0x9b6b4a); // a little book
   }
 
   private drawSideTable(g: Phaser.GameObjects.Graphics): void {
