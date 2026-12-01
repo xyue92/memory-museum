@@ -4,14 +4,14 @@ import { gameBus } from "../bus";
 import { RoomScene, type RoomConfig } from "./RoomScene";
 
 const W = COLS * TILE; // 320
-const WALL_H = 60; // brick back-wall height in px
+const WALL_H = 80; // elevation: cream back-wall over the top, walkable floor below
 
 /**
- * 主展厅 · 暖光客厅 — the hub, dressed to the concept art: a brick back wall over a
- * warm wood floor, a central fireplace with a flickering fire, a window whose
- * panes follow local time, an old TV, a gramophone, a teal sofa, a floor lamp
- * and plants. Four doorways lead to the sub-halls. Furniture is decorative for
- * now; interactions are tile-based (fireplace / sofa / guestbook table).
+ * 主展厅 · 暖光客厅 — the hub, dressed to the concept art as a shallow elevation:
+ * a patterned cream back wall (rows 0-4, not walkable) holding the fireplace,
+ * window, framed pictures, TV and the two upper doors; a warm wood floor below
+ * (rows 5-9) where the sofa, gramophone, side table, lamp and plant sit and the
+ * character walks. Furniture is decorative for now; interactions are tile-based.
  */
 export class MainHallScene extends RoomScene {
   constructor() {
@@ -21,19 +21,20 @@ export class MainHallScene extends RoomScene {
   protected buildRoom(): RoomConfig {
     return {
       paletteKey: "main",
-      drawMarkers: false, // we draw real furniture instead of placeholder squares
-      isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1,
+      drawMarkers: false,
+      // Border + the whole back-wall band are walls; doors punch the openings.
+      isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1 || (r >= 1 && r <= 4),
       doors: [
-        { col: 0, row: 5, to: "zone:object", spawnCol: COLS - 2, spawnRow: 5 }, // left arch → attic
-        { col: COLS - 1, row: 5, to: "zone:catchphrase", spawnCol: 1, spawnRow: 5 }, // right arch → hallway
-        { col: 6, row: 0, to: "zone:sound", spawnCol: 6, spawnRow: ROWS - 2 }, // back → record room
-        { col: 13, row: 0, to: "zone:letter", spawnCol: 13, spawnRow: ROWS - 2 }, // back → post office
+        { col: 2, row: 4, to: "zone:object", spawnCol: COLS - 3, spawnRow: 6 }, // wood door ① → attic
+        { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 2, spawnRow: 6 }, // wood door ② → hallway
+        { col: 0, row: 7, to: "zone:sound", spawnCol: COLS - 2, spawnRow: 7 }, // teal door ③ → record room
+        { col: COLS - 1, row: 7, to: "zone:letter", spawnCol: 1, spawnRow: 7 }, // teal door ④ → post office
         { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance
       ],
       interactables: [
-        { col: 10, row: 2, icon: WARM.fire, onInteract: () => gameBus.emit({ type: "fireplace:open" }) },
-        { col: 9, row: 8, icon: WARM.sofa, onInteract: () => gameBus.emit({ type: "daydream", on: true }) },
-        { col: 11, row: 8, icon: WARM.cream, onInteract: () => gameBus.emit({ type: "guestbook:open" }) },
+        { col: 10, row: 5, icon: WARM.fire, onInteract: () => gameBus.emit({ type: "fireplace:open" }) }, // hearth
+        { col: 10, row: 7, icon: WARM.sofa, onInteract: () => gameBus.emit({ type: "daydream", on: true }) }, // sofa
+        { col: 17, row: 6, icon: WARM.cream, onInteract: () => gameBus.emit({ type: "guestbook:open" }) }, // side table card
       ],
     };
   }
@@ -41,165 +42,235 @@ export class MainHallScene extends RoomScene {
   protected decorate(): void {
     const back = this.add.graphics().setDepth(1);
     const furn = this.add.graphics().setDepth(3);
-    const r = (g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, c: number) => {
+
+    this.drawShell(back);
+    // Doormat marking the way back to the entrance (bottom-centre).
+    back.fillStyle(WARM.rugDark, 1);
+    back.fillRect(10 * TILE - 10, ROWS * TILE - 12, 36, 9);
+    this.drawWoodDoor(furn, 16); // ① left
+    this.drawWoodDoor(furn, 272); // ② right
+    this.drawTealDoor(furn, 0); // ③ left
+    this.drawTealDoor(furn, W - 16); // ④ right
+    this.drawWindow(furn);
+    this.drawFireplace(furn);
+    this.drawTV(furn);
+    this.drawGramophone(furn);
+    this.drawSofa(furn);
+    this.drawSideTable(furn);
+    this.drawLamp(furn);
+    this.drawPlant(furn, 112, 150);
+
+    // Dust motes drifting in the window light.
+    for (const [mx, my] of [[80, 50], [94, 62], [70, 70]] as const) {
+      const mote = this.add.ellipse(mx, my, 2, 2, WARM.fireHot, 0.5).setDepth(5);
+      this.tweens.add({ targets: mote, y: my + 10, alpha: 0, duration: 2600 + mx * 12, repeat: -1, ease: "Sine.inOut" });
+    }
+  }
+
+  // --- Walls + floor --------------------------------------------------------
+  private drawShell(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-
-    // --- Brick back wall ---
-    r(back, 0, 0, W, WALL_H, WARM.wallBrick);
-    back.lineStyle(1, WARM.mortar, 0.7);
-    for (let y = 10; y < WALL_H; y += 10) {
-      back.lineBetween(0, y, W, y);
+    // Cream back wall with a soft diamond pattern.
+    r(0, 0, W, WALL_H, WARM.cream);
+    g.fillStyle(WARM.dusk, 0.18);
+    for (let y = 8; y < WALL_H - 6; y += 16) {
+      for (let x = (((y / 16) | 0) % 2 === 0 ? 8 : 24); x < W; x += 32) {
+        g.fillRect(x, y, 2, 2);
+        g.fillRect(x - 2, y + 2, 2, 2);
+        g.fillRect(x + 2, y + 2, 2, 2);
+        g.fillRect(x, y + 4, 2, 2);
+      }
     }
-    for (let y = 0; y < WALL_H; y += 10) {
-      const offset = (y / 10) % 2 === 0 ? 0 : 16;
-      for (let x = offset; x < W; x += 32) back.lineBetween(x, y, x, y + 10);
-    }
-    // Baseboard + floor plank seams.
-    r(back, 0, WALL_H, W, 4, WARM.woodDark);
-    back.lineStyle(1, WARM.floorPlank, 0.6);
-    for (let x = 0; x < W; x += 24) back.lineBetween(x, WALL_H + 4, x, ROWS * TILE);
+    // Chair rail + wood floor with plank seams.
+    r(0, WALL_H - 4, W, 4, WARM.wood);
+    r(0, WALL_H, W, ROWS * TILE - WALL_H, WARM.floorWood);
+    g.lineStyle(1, WARM.floorPlank, 0.6);
+    for (let x = 0; x < W; x += 26) g.lineBetween(x, WALL_H, x, ROWS * TILE);
+    for (let y = WALL_H + 14; y < ROWS * TILE; y += 18) g.lineBetween(0, y, W, y);
+    // Rug.
+    r(78, 100, 164, 64, WARM.rugDark);
+    r(84, 106, 152, 52, WARM.rug);
+    g.lineStyle(1, WARM.dusk, 0.5);
+    g.strokeRect(92, 112, 136, 40);
+  }
 
-    // --- Rug (terracotta) ---
-    r(back, 78, 104, 164, 70, WARM.rugDark);
-    r(back, 84, 110, 152, 58, WARM.rug);
-
-    // --- Window (left of fireplace), panes tinted by local time ---
+  // --- Wall features --------------------------------------------------------
+  private drawWindow(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
     const sky = timeOfDayNow() === "day" ? 0x9fd0e8 : timeOfDayNow() === "dusk" ? WARM.dusk : WARM.night;
-    r(furn, 40, 12, 56, 42, WARM.woodDark);
-    r(furn, 44, 16, 48, 34, sky);
-    r(furn, 66, 16, 4, 34, WARM.woodDark); // mullion
-    r(furn, 44, 31, 48, 3, WARM.woodDark);
+    r(54, 12, 52, 44, WARM.woodDark);
+    r(58, 16, 44, 36, sky);
+    r(78, 16, 4, 36, WARM.woodDark); // mullion
+    r(58, 32, 44, 3, WARM.woodDark);
+    r(52, 54, 56, 4, WARM.wood); // sill
+    r(50, 10, 6, 48, WARM.rugDark); // curtains
+    r(104, 10, 6, 48, WARM.rugDark);
+    g.fillStyle(0x4f7a3f, 1); // sill plants
+    g.fillTriangle(62, 54, 70, 54, 66, 44);
+    g.fillTriangle(90, 54, 98, 54, 94, 44);
+  }
 
-    // --- Fireplace (centre) ---
-    r(furn, 118, 18, 84, 78, WARM.mortar); // surround
-    r(furn, 124, 24, 72, 66, WARM.wallBrick);
-    r(furn, 134, 40, 52, 48, 0x241209); // firebox
-    // mantel shelf + candles
-    r(furn, 112, 14, 96, 8, WARM.wood);
-    for (const cx of [124, 150, 188]) {
-      r(furn, cx, 4, 4, 10, WARM.cream);
-      r(furn, cx, 0, 4, 4, WARM.fireHot);
+  private drawFireplace(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    // Three framed pictures above the mantel.
+    const frame = (x: number, w: number, inner: number) => {
+      r(x, 2, w, 15, WARM.woodDark);
+      r(x + 2, 4, w - 4, 11, inner);
+    };
+    frame(120, 16, 0x6a7f9a); // left photo
+    frame(146, 26, 0xd8cdb0); // centre mirror
+    g.fillStyle(0xd8cdb0, 1);
+    g.fillTriangle(146, 4, 172, 4, 159, -3); // arched top
+    frame(182, 16, 0xc98aa0); // right photo
+    // Mantel + candles.
+    r(110, 16, 100, 5, WARM.wood);
+    for (const cx of [114, 202]) {
+      r(cx, 9, 4, 8, WARM.cream);
+      r(cx, 5, 4, 4, WARM.fireHot);
     }
-    // hearth
-    r(furn, 126, 90, 68, 6, WARM.woodDark);
-
+    // Brick surround + firebox.
+    r(118, 20, 84, 56, WARM.mortar);
+    r(124, 24, 72, 50, WARM.wallBrick);
+    g.lineStyle(1, WARM.mortar, 0.6);
+    for (let y = 28; y < 74; y += 8) g.lineBetween(124, y, 196, y);
+    r(134, 34, 52, 40, 0x241209); // firebox
+    r(126, 74, 68, 6, WARM.woodDark); // hearth
     // Flickering fire + glow.
-    const glow = this.add.ellipse(160, 74, 120, 80, WARM.fire, 0.28).setDepth(2);
-    this.tweens.add({ targets: glow, alpha: 0.42, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    const glow = this.add.ellipse(160, 60, 120, 70, WARM.fire, 0.26).setDepth(2);
+    this.tweens.add({ targets: glow, alpha: 0.4, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     const fire = this.add.graphics().setDepth(4);
     const drawFire = (s: number) => {
       fire.clear();
       fire.fillStyle(WARM.fire, 1);
-      fire.fillTriangle(140, 86, 160, 86, 150, 86 - 22 * s);
-      fire.fillTriangle(154, 86, 176, 86, 166, 86 - 26 * s);
+      fire.fillTriangle(140, 72, 160, 72, 150, 72 - 22 * s);
+      fire.fillTriangle(154, 72, 176, 72, 166, 72 - 26 * s);
       fire.fillStyle(WARM.fireHot, 1);
-      fire.fillTriangle(150, 86, 164, 86, 157, 86 - 14 * s);
+      fire.fillTriangle(150, 72, 164, 72, 157, 72 - 14 * s);
     };
     drawFire(1);
     this.tweens.addCounter({
       from: 0.82, to: 1.08, duration: 420, yoyo: true, repeat: -1, ease: "Sine.inOut",
       onUpdate: (tw) => drawFire(tw.getValue() ?? 1),
     });
-
-    // --- Old TV (right of fireplace) ---
-    r(furn, 214, 70, 36, 6, WARM.woodDark); // stand
-    r(furn, 210, 44, 44, 28, WARM.wood); // cabinet
-    r(furn, 215, 49, 28, 18, 0x2f4a3a); // screen bezel
-    r(furn, 217, 51, 24, 14, 0x5f8f6a); // screen
-    r(furn, 244, 50, 6, 16, WARM.woodDark); // speaker
-    furn.lineStyle(1, WARM.metal, 1);
-    furn.lineBetween(226, 44, 220, 34);
-    furn.lineBetween(228, 44, 236, 34); // antennae
-
-    // --- Gramophone (left) ---
-    r(furn, 36, 92, 40, 8, WARM.woodDark); // table
-    r(furn, 40, 80, 24, 12, 0x1c1c22); // box
-    furn.fillStyle(WARM.fireHot, 1);
-    furn.fillTriangle(60, 86, 76, 74, 76, 86); // horn
-
-    // --- Sofa (centre) ---
-    r(furn, 96, 118, 128, 14, WARM.sofaDark); // backrest
-    r(furn, 96, 128, 14, 26, WARM.sofaDark); // left arm
-    r(furn, 210, 128, 14, 26, WARM.sofaDark); // right arm
-    r(furn, 110, 132, 100, 20, WARM.sofa); // seat
-    for (const cx of [118, 152, 186]) r(furn, cx, 134, 30, 14, WARM.sofaDark); // cushions
-
-    // --- Coffee table + guestbook card (in front of sofa) ---
-    r(furn, 150, 156, 44, 8, WARM.wood);
-    r(furn, 150, 164, 4, 6, WARM.woodDark);
-    r(furn, 190, 164, 4, 6, WARM.woodDark);
-    r(furn, 166, 150, 12, 8, WARM.cream); // the little card
-
-    // --- Floor lamp (right) ---
-    r(furn, 268, 98, 4, 56, WARM.metal); // pole
-    r(furn, 266, 150, 8, 4, WARM.metal); // base
-    furn.fillStyle(WARM.cream, 1);
-    furn.fillTriangle(258, 98, 282, 98, 270, 84); // shade
-    this.add.ellipse(270, 104, 46, 40, WARM.fireHot, 0.18).setDepth(2);
-
-    // --- Potted plant (left of sofa) ---
-    r(furn, 104, 118, 14, 12, WARM.woodLight); // pot
-    furn.fillStyle(0x4f7a3f, 1);
-    furn.fillTriangle(104, 118, 118, 118, 111, 98);
-    furn.fillTriangle(100, 118, 112, 118, 106, 104);
-    furn.fillTriangle(110, 118, 122, 118, 116, 104);
-
-    // --- Refinements ---
-    // Crown molding along the top of the brick wall + a rug medallion.
-    r(back, 0, 5, W, 2, WARM.wood);
-    back.lineStyle(1, WARM.dusk, 0.45);
-    back.strokeRect(96, 120, 128, 38);
-    back.strokeRect(106, 128, 108, 22);
-
-    // Wall clock in the gap between the window and the fireplace.
-    furn.fillStyle(WARM.woodDark, 1);
-    furn.fillCircle(106, 16, 8);
-    furn.fillStyle(WARM.cream, 1);
-    furn.fillCircle(106, 16, 6);
-    furn.lineStyle(1, WARM.woodDark, 1);
-    furn.lineBetween(106, 16, 106, 11);
-    furn.lineBetween(106, 16, 110, 16);
-
-    // Window sill + little plants (concept art).
-    r(furn, 38, 52, 60, 4, WARM.wood);
-    furn.fillStyle(0x4f7a3f, 1);
-    furn.fillTriangle(46, 52, 54, 52, 50, 44);
-    furn.fillTriangle(82, 52, 90, 52, 86, 44);
-
-    // Sofa piping + an accent throw pillow.
-    furn.lineStyle(1, WARM.cream, 0.5);
-    furn.strokeRect(110, 132, 100, 20);
-    r(furn, 196, 132, 18, 14, WARM.dusk);
-
-    // Dust motes drifting in the window light.
-    for (const [mx, my] of [[70, 60], [84, 72], [60, 82]] as const) {
-      const mote = this.add.ellipse(mx, my, 2, 2, WARM.fireHot, 0.5).setDepth(5);
-      this.tweens.add({ targets: mote, y: my + 10, alpha: 0, duration: 2600 + mx * 12, repeat: -1, ease: "Sine.inOut" });
-    }
-
-    // --- Doorways ---
-    this.drawDoor(furn, 0, 5 * TILE, "left");
-    this.drawDoor(furn, W - TILE, 5 * TILE, "right");
-    this.drawDoor(furn, 6 * TILE, 0, "back");
-    this.drawDoor(furn, 13 * TILE, 0, "back");
   }
 
-  private drawDoor(g: Phaser.GameObjects.Graphics, x: number, y: number, kind: "left" | "right" | "back"): void {
+  private drawTV(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(220, 70, 40, 6, WARM.woodDark); // stand
+    r(216, 42, 48, 28, WARM.wood); // cabinet
+    r(221, 47, 28, 18, 0x2f4a3a);
+    r(223, 49, 24, 14, 0x5f8f6a); // screen
+    r(251, 48, 8, 16, WARM.woodDark); // speaker
+    r(253, 66, 3, 3, WARM.fire); // knob
+    g.lineStyle(1, WARM.metal, 1);
+    g.lineBetween(232, 42, 226, 32);
+    g.lineBetween(234, 42, 242, 32); // antennae
+  }
+
+  // --- Floor furniture ------------------------------------------------------
+  private drawGramophone(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(30, 110, 52, 18, WARM.rugDark); // mat
+    r(38, 96, 36, 14, 0x1c1c22); // cabinet
+    r(40, 110, 4, 8, WARM.woodDark); // legs
+    r(68, 110, 4, 8, WARM.woodDark);
+    g.fillStyle(WARM.fireHot, 1);
+    g.fillTriangle(58, 98, 78, 84, 78, 98); // brass horn
+    // small wall picture above-left
+    r(20, 60, 10, 10, WARM.woodDark);
+    r(22, 62, 6, 6, 0x9fb6c9);
+  }
+
+  private drawSofa(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(100, 108, 120, 6, WARM.wood); // wood top rail
+    r(100, 114, 120, 12, WARM.sofaDark); // backrest
+    r(100, 124, 12, 26, WARM.sofaDark); // left arm
+    r(208, 124, 12, 26, WARM.sofaDark); // right arm
+    r(112, 126, 96, 22, WARM.sofa); // seat
+    for (const cx of [116, 148, 180]) r(cx, 128, 28, 16, WARM.sofaDark); // cushions
+    g.lineStyle(1, WARM.cream, 0.5);
+    g.strokeRect(112, 126, 96, 22); // piping
+    r(190, 128, 16, 14, WARM.dusk); // accent pillow
+    r(108, 148, 6, 6, WARM.woodDark); // legs
+    r(206, 148, 6, 6, WARM.woodDark);
+  }
+
+  private drawSideTable(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(258, 98, 40, 8, WARM.wood); // top
+    r(260, 106, 4, 14, WARM.woodDark); // legs
+    r(292, 106, 4, 14, WARM.woodDark);
+    r(264, 88, 12, 10, WARM.cream); // the card (guestbook)
+    r(282, 92, 8, 6, 0x6a7f9a); // a blue keepsake
+  }
+
+  private drawLamp(g: Phaser.GameObjects.Graphics): void {
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    r(238, 96, 4, 52, WARM.metal); // pole
+    r(236, 148, 8, 4, WARM.metal); // base
+    g.fillStyle(WARM.cream, 1);
+    g.fillTriangle(228, 96, 252, 96, 240, 82); // shade
+    this.add.ellipse(240, 102, 46, 40, WARM.fireHot, 0.18).setDepth(2);
+  }
+
+  private drawPlant(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
+    g.fillStyle(WARM.woodLight, 1);
+    g.fillRect(x, y, 16, 14); // pot
+    g.fillStyle(0x4f7a3f, 1);
+    g.fillTriangle(x, y, x + 16, y, x + 8, y - 24);
+    g.fillTriangle(x - 4, y, x + 10, y, x + 3, y - 14);
+    g.fillTriangle(x + 6, y, x + 20, y, x + 13, y - 14);
+  }
+
+  // --- Doors ----------------------------------------------------------------
+  private drawWoodDoor(g: Phaser.GameObjects.Graphics, x: number): void {
     const r = (xx: number, yy: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
       g.fillRect(xx, yy, w, h);
     };
-    if (kind === "back") {
-      r(x - 3, y, TILE + 6, 2, WARM.wood); // lintel
-      r(x, y, TILE, 30, 0x1a1208); // opening
-      r(x + 4, y, 8, 26, WARM.dusk); // warm light leak
-    } else {
-      const fx = kind === "left" ? x : x; // frame hugs the wall edge
-      r(fx, y - 4, TILE, TILE + 8, WARM.wood); // frame
-      r(fx + (kind === "left" ? 2 : 2), y, TILE - 4, TILE, 0x1a1208); // opening
-      r(fx + 5, y + 3, 6, TILE - 6, WARM.dusk); // light leak
-    }
+    r(x, 14, 32, 66, WARM.woodDark); // frame
+    r(x + 3, 18, 26, 62, WARM.wood); // door
+    r(x + 6, 24, 20, 24, WARM.woodDark); // upper panel
+    r(x + 6, 52, 20, 22, WARM.woodDark); // lower panel
+    r(x + 24, 48, 3, 3, WARM.fireHot); // knob
+    r(x + 6, 8, 20, 6, WARM.woodLight); // plaque above
+    r(x + 10, 10, 12, 2, WARM.cream);
+  }
+
+  private drawTealDoor(g: Phaser.GameObjects.Graphics, x: number): void {
+    const r = (xx: number, yy: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(xx, yy, w, h);
+    };
+    r(x, 86, 16, 66, WARM.woodDark); // frame
+    r(x + 2, 90, 12, 62, 0x2c5a66); // teal door
+    r(x + 4, 96, 8, 20, 0x3f7d88); // upper light panel
+    r(x + 4, 120, 8, 24, 0x3f7d88);
+    r(x + (x === 0 ? 11 : 2), 118, 2, 3, WARM.fireHot); // knob
   }
 }
