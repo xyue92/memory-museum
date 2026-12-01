@@ -345,13 +345,33 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(xx, yy, w, h);
     };
-    r(x, 14, 32, 66, WARM.woodDark); // frame
-    r(x + 3, 18, 26, 62, WARM.wood); // door
-    r(x + 6, 24, 20, 24, WARM.woodDark); // upper panel
-    r(x + 6, 52, 20, 22, WARM.woodDark); // lower panel
-    r(x + 24, 48, 3, 3, WARM.fireHot); // knob
-    r(x + 6, 8, 20, 6, WARM.woodLight); // plaque above
-    r(x + 10, 10, 12, 2, WARM.cream);
+    // A recessed panel with a little bevel.
+    const panel = (px: number, py: number, pw: number, ph: number) => {
+      r(px, py, pw, ph, 0x5e3f28); // recess shadow
+      r(px + 1, py + 1, pw - 2, ph - 2, 0x9c6a3f); // raised face
+      r(px + 1, py + 1, pw - 2, 1, 0xb5804a); // top highlight
+    };
+
+    // Frame.
+    r(x, 14, 32, 66, WARM.woodDark);
+    r(x + 2, 16, 28, 64, 0x6e4428);
+    // Two door leaves with a seam.
+    r(x + 3, 18, 26, 60, WARM.wood);
+    r(x + 15, 18, 2, 60, 0x4a3020); // centre seam
+    // Panels: upper + lower on each leaf.
+    panel(x + 5, 22, 8, 22);
+    panel(x + 17, 22, 8, 22);
+    panel(x + 5, 48, 8, 26);
+    panel(x + 17, 48, 8, 26);
+    // Knobs either side of the seam.
+    r(x + 12, 47, 2, 3, WARM.fireHot);
+    r(x + 18, 47, 2, 3, WARM.fireHot);
+    // Threshold.
+    r(x + 2, 78, 28, 2, 0x4a3020);
+    // Plaque on the wall above.
+    r(x + 5, 6, 22, 7, WARM.woodDark);
+    r(x + 7, 8, 18, 3, WARM.cream);
+    r(x + 10, 9, 12, 1, WARM.woodDark); // engraving line
   }
 
   private drawTealDoor(g: Phaser.GameObjects.Graphics, x: number): void {
