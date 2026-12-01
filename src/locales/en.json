@@ -84,5 +84,8 @@
   },
   "fallback": {
     "noScene": "The scene couldn't load. You can still browse everything in list view."
+  },
+  "mobile": {
+    "rotate": "Rotate your phone for a bigger view"
   }
 }
