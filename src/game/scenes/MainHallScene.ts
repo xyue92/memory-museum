@@ -58,7 +58,8 @@ export class MainHallScene extends RoomScene {
     this.drawCoffeeTable(furn);
     this.drawSideTable(furn);
     this.drawLamp(furn);
-    this.drawPlant(furn, 40, 134); // left, clear of the sofa (where the gramophone was)
+    this.drawPlant(furn, 40, 134); // left, clear of the sofa
+    this.drawGramophone(furn, 16, 98); // top-left of the plant
 
     // Dust motes drifting in the window light.
     for (const [mx, my] of [[80, 50], [94, 62], [70, 70]] as const) {
@@ -180,6 +181,28 @@ export class MainHallScene extends RoomScene {
   }
 
   // --- Floor furniture ------------------------------------------------------
+  private drawGramophone(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
+    const r = (xx: number, yy: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(xx, yy, w, h);
+    };
+    // Cabinet + legs.
+    r(x, y + 9, 26, 3, 0x5e432e); // top edge
+    r(x, y + 10, 26, 15, 0x4a3326); // body
+    r(x + 2, y + 25, 4, 6, 0x2a1d14); // legs
+    r(x + 20, y + 25, 4, 6, 0x2a1d14);
+    // Record box on top + turntable disc.
+    r(x + 3, y + 1, 20, 9, 0x1c1c22);
+    g.fillStyle(0x3a3a42, 1);
+    g.fillCircle(x + 10, y + 5, 3);
+    g.fillStyle(0xd9a441, 1);
+    g.fillCircle(x + 10, y + 5, 1);
+    // Brass horn, bell opening up-right.
+    r(x + 18, y - 2, 3, 7, 0xc89a50); // neck
+    g.fillStyle(0xe8c070, 1);
+    g.fillTriangle(x + 19, y - 2, x + 31, y - 13, x + 31, y - 1); // bell
+  }
+
   private drawSofa(g: Phaser.GameObjects.Graphics): void {
     const r = (x: number, y: number, w: number, h: number, c: number) => {
       g.fillStyle(c, 1);
