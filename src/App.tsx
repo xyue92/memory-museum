@@ -4,6 +4,7 @@ import { PhaserGame } from "./game/PhaserGame";
 import { TopBar } from "./ui/TopBar";
 import { Overlays } from "./ui/Overlays";
 import { RoomCaption } from "./ui/RoomCaption";
+import { DoorHint } from "./ui/DoorHint";
 import { ListView } from "./ui/ListView";
 import { hasSupabase } from "./lib/supabase";
 
@@ -24,6 +25,7 @@ export default function App() {
       <main className="stage">
         {listView ? <ListView /> : <PhaserGame />}
         {!listView && <RoomCaption />}
+        {!listView && <DoorHint />}
       </main>
 
       <Overlays />

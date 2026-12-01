@@ -9,7 +9,9 @@ export type GameEvent =
   | { type: "guestbook:open" }
   | { type: "daydream"; on: boolean }
   // React → game: which wall slots are filled, so the scene can light them up.
-  | { type: "slots:set"; zone: string; filled: number[] };
+  | { type: "slots:set"; zone: string; filled: number[] }
+  // Game → React: the player is near a door leading to `to` (scene key), or null.
+  | { type: "door:hint"; to: string | null };
 
 type Handler = (e: GameEvent) => void;
 

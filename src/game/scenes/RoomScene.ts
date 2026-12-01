@@ -47,6 +47,7 @@ export abstract class RoomScene extends Phaser.Scene {
   private transitioning = false;
   private prompt?: Phaser.GameObjects.Arc;
   private spawn: SpawnData = {};
+  private lastHint: string | null | undefined; // undefined so the first emit always fires
   protected interactableRects = new Map<string, Phaser.GameObjects.Rectangle>();
   private doorSet = new Set<string>();
 
@@ -231,7 +232,18 @@ export abstract class RoomScene extends Phaser.Scene {
     }
 
     this.updatePrompt();
+    this.updateDoorHint();
     this.checkDoors();
+  }
+
+  /** Tell React which door the player is standing near (for a localized hint). */
+  private updateDoorHint(): void {
+    const near = this.cfg.doors.find((d) => this.near(d.col, d.row));
+    const to = near ? near.to : null;
+    if (to !== this.lastHint) {
+      this.lastHint = to;
+      gameBus.emit({ type: "door:hint", to });
+    }
   }
 
   /** Floating marker over the nearest in-range interactable. */
@@ -256,6 +268,7 @@ export abstract class RoomScene extends Phaser.Scene {
     const door = this.cfg.doors.find((d) => d.col === pc && d.row === pr);
     if (door) {
       this.transitioning = true;
+      gameBus.emit({ type: "door:hint", to: null }); // clear the hint on the way out
       this.cameras.main.fadeOut(250);
       this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
         this.scene.start(door.to, { spawnCol: door.spawnCol, spawnRow: door.spawnRow });
