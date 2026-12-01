@@ -104,17 +104,51 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    const sky = timeOfDayNow() === "day" ? 0x9fd0e8 : timeOfDayNow() === "dusk" ? WARM.dusk : WARM.night;
-    r(54, 12, 52, 44, WARM.woodDark);
-    r(58, 16, 44, 36, sky);
-    r(78, 16, 4, 36, WARM.woodDark); // mullion
-    r(58, 32, 44, 3, WARM.woodDark);
+    r(54, 12, 52, 44, WARM.woodDark); // frame
+    this.drawWindowScene(g, 58, 16, 44, 36); // distant view through the glass
+    r(78, 16, 4, 36, WARM.woodDark); // mullion (vertical)
+    r(58, 32, 44, 3, WARM.woodDark); // mullion (horizontal)
     r(52, 54, 56, 4, WARM.wood); // sill
     r(50, 10, 6, 48, WARM.rugDark); // curtains
     r(104, 10, 6, 48, WARM.rugDark);
     g.fillStyle(0x4f7a3f, 1); // sill plants
     g.fillTriangle(62, 54, 70, 54, 66, 44);
     g.fillTriangle(90, 54, 98, 54, 94, 44);
+  }
+
+  /** A tiny distant landscape seen through the window, tinted by local time. */
+  private drawWindowScene(g: Phaser.GameObjects.Graphics, gx: number, gy: number, gw: number, gh: number): void {
+    const tod = timeOfDayNow();
+    const horizon = gy + 24;
+    const pal =
+      tod === "day"
+        ? { skyTop: 0xbfe4f2, skyLow: 0x9fd0e8, hill: 0x6a9a55, hillFar: 0x86b070, ground: 0x86a860, orb: 0xfff2c0 }
+        : tod === "dusk"
+        ? { skyTop: 0xf3c07a, skyLow: 0xe98b5b, hill: 0x8a5566, hillFar: 0xb06a62, ground: 0x6e4a52, orb: 0xff9a4c }
+        : { skyTop: 0x1f2b44, skyLow: 0x2a3a58, hill: 0x141c30, hillFar: 0x20304c, ground: 0x12192b, orb: 0xd8e0ec };
+    const r = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    // Sky, in two bands.
+    r(gx, gy, gw, 14, pal.skyTop);
+    r(gx, gy + 14, gw, horizon - (gy + 14), pal.skyLow);
+    // Sun / moon.
+    const ox = tod === "night" ? gx + 10 : gx + gw - 11;
+    g.fillStyle(pal.orb, 1);
+    g.fillCircle(ox, gy + 9, tod === "dusk" ? 5 : 4);
+    if (tod === "night") {
+      g.fillStyle(0xffffff, 1);
+      for (const [sx, sy] of [[gx + 30, gy + 6], [gx + 22, gy + 12], [gx + 36, gy + 16]] as const) g.fillRect(sx, sy, 1, 1);
+    }
+    // Far + near hills along the horizon.
+    g.fillStyle(pal.hillFar, 1);
+    g.fillTriangle(gx, horizon, gx + 26, horizon, gx + 13, horizon - 8);
+    g.fillStyle(pal.hill, 1);
+    g.fillTriangle(gx + 2, horizon, gx + 28, horizon, gx + 15, horizon - 12);
+    g.fillTriangle(gx + 20, horizon, gx + gw, horizon, gx + 34, horizon - 9);
+    // Ground band below the horizon.
+    r(gx, horizon, gw, gy + gh - horizon, pal.ground);
   }
 
   private drawFireplace(g: Phaser.GameObjects.Graphics): void {
