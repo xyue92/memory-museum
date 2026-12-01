@@ -237,15 +237,41 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(x, y, w, h);
     };
-    r(220, 70, 40, 6, WARM.woodDark); // stand
-    r(216, 42, 48, 28, WARM.wood); // cabinet
-    r(221, 47, 28, 18, 0x2f4a3a);
-    r(223, 49, 24, 14, 0x5f8f6a); // screen
-    r(251, 48, 8, 16, WARM.woodDark); // speaker
-    r(253, 66, 3, 3, WARM.fire); // knob
+    // Small cabinet (TV stand) underneath.
+    r(214, 70, 44, 16, 0x8a5a30);
+    r(214, 70, 44, 2, 0xa9763f); // top highlight
+    r(235, 72, 1, 12, 0x6e4428); // centre seam
+    r(222, 77, 3, 3, WARM.fire); // knobs
+    r(247, 77, 3, 3, WARM.fire);
+    r(216, 86, 4, 4, WARM.woodDark); // legs
+    r(252, 86, 4, 4, WARM.woodDark);
+    // TV body.
+    r(214, 44, 46, 26, 0x8a5a30);
+    r(214, 44, 46, 2, 0xa9763f);
+    // Screen bezel + content (a small green broadcast scene).
+    r(216, 46, 36, 22, 0x2f3a2e);
+    r(218, 48, 32, 18, 0x5f8f6a);
+    r(218, 48, 32, 6, 0x86b884); // sky band
+    g.fillStyle(0x5a8f5a, 1);
+    g.fillTriangle(221, 60, 237, 60, 229, 50); // hills
+    g.fillStyle(0x6f9e6a, 1);
+    g.fillTriangle(233, 60, 249, 60, 241, 52);
+    r(218, 60, 32, 6, 0x487a48); // ground
+    g.fillStyle(0xdfeacc, 1);
+    g.fillCircle(226, 57, 1.5); // a little figure
+    g.lineStyle(1, 0x12241a, 0.18); // faint scanlines
+    for (let yy = 49; yy < 66; yy += 3) g.lineBetween(218, yy, 250, yy);
+    // Side control knobs.
+    r(253, 48, 4, 4, 0xd9a441);
+    r(253, 54, 4, 4, 0xd9a441);
+    r(253, 60, 4, 4, WARM.fire);
+    // Antennae.
     g.lineStyle(1, WARM.metal, 1);
-    g.lineBetween(232, 42, 226, 32);
-    g.lineBetween(234, 42, 242, 32); // antennae
+    g.lineBetween(234, 44, 226, 34);
+    g.lineBetween(236, 44, 244, 34);
+    // A soft scanline sweeping down the screen (the set is on).
+    const scan = this.add.rectangle(234, 48, 32, 1, 0xffffff, 0.22).setOrigin(0.5, 0).setDepth(4);
+    this.tweens.add({ targets: scan, y: 65, duration: 1700, repeat: -1, ease: "Linear" });
   }
 
   // --- Floor furniture ------------------------------------------------------
