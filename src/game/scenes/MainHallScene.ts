@@ -28,7 +28,6 @@ export class MainHallScene extends RoomScene {
         { col: 2, row: 4, to: "zone:object", spawnCol: COLS - 3, spawnRow: 6 }, // wood door ① → attic
         { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 2, spawnRow: 6 }, // wood door ② → hallway
         { col: 0, row: 7, to: "zone:sound", spawnCol: COLS - 2, spawnRow: 7 }, // teal door ③ → record room
-        { col: COLS - 1, row: 7, to: "zone:letter", spawnCol: 1, spawnRow: 7 }, // teal door ④ → post office
         { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance
       ],
       interactables: [
@@ -50,7 +49,6 @@ export class MainHallScene extends RoomScene {
     this.drawWoodDoor(furn, 16); // ① left
     this.drawWoodDoor(furn, 272); // ② right
     this.drawTealDoor(furn, 0); // ③ left
-    this.drawTealDoor(furn, W - 16); // ④ right
     this.drawWindow(furn);
     this.drawFireplace(furn);
     this.drawTV(furn);
