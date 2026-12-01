@@ -265,15 +265,9 @@ export class MainHallScene extends RoomScene {
 
     // Flickering fire + glow.
     const base = mantelY + 50; // y74
-    const gcx = 160;
-    const gcy = base - 16;
-    const glow = [
-      this.add.ellipse(gcx, gcy, 200, 120, WARM.fire, 0.12), // outer
-      this.add.ellipse(gcx, gcy, 148, 90, WARM.fire, 0.2), // middle
-      this.add.ellipse(gcx, gcy, 92, 56, WARM.fireHot, 0.3), // inner (hottest)
-    ];
-    glow.forEach((l) => box.add(l));
-    this.tweens.add({ targets: glow, scaleX: 1.08, scaleY: 1.05, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    const glow = this.add.ellipse(160, base - 16, 150, 92, WARM.fire, 0.28);
+    box.add(glow);
+    this.tweens.add({ targets: glow, alpha: 0.4, scaleX: 1.1, duration: 900, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     const fire = this.add.graphics();
     box.add(fire);
     const drawFire = (s: number) => {
@@ -472,12 +466,8 @@ export class MainHallScene extends RoomScene {
     r(236, 148, 8, 4, WARM.metal); // base
     r(231, 82, 18, 5, 0xf3d79a); // shade — top square (lighter)
     r(228, 87, 24, 8, WARM.cream); // shade — lower square (wider)
-    const glow = [
-      this.add.ellipse(240, 100, 104, 90, WARM.fireHot, 0.1), // outer
-      this.add.ellipse(240, 100, 68, 58, WARM.fireHot, 0.16), // middle
-      this.add.ellipse(240, 100, 40, 34, 0xfff0c0, 0.24), // inner (brightest)
-    ];
-    glow.forEach((l) => box.add(l));
+    const glow = this.add.ellipse(240, 100, 72, 62, WARM.fireHot, 0.2);
+    box.add(glow);
   }
 
   private drawPlant(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
