@@ -46,6 +46,11 @@ export abstract class RoomScene extends Phaser.Scene {
   private transitioning = false;
   private prompt?: Phaser.GameObjects.Arc;
   private spawn: SpawnData = {};
+  protected interactableRects = new Map<string, Phaser.GameObjects.Rectangle>();
+
+  protected rectAt(col: number, row: number): Phaser.GameObjects.Rectangle | undefined {
+    return this.interactableRects.get(`${col},${row}`);
+  }
 
   /** Subclasses return their room description. */
   protected abstract buildRoom(): RoomConfig;
@@ -84,7 +89,10 @@ export abstract class RoomScene extends Phaser.Scene {
       this.add.rectangle(d.col * TILE, d.row * TILE, TILE, TILE, pal.accent).setOrigin(0, 0).setAlpha(0.9);
     }
     for (const it of this.cfg.interactables) {
-      this.add.rectangle(it.col * TILE + 2, it.row * TILE + 2, TILE - 4, TILE - 4, it.icon).setOrigin(0, 0);
+      const rect = this.add
+        .rectangle(it.col * TILE + 2, it.row * TILE + 2, TILE - 4, TILE - 4, it.icon)
+        .setOrigin(0, 0);
+      this.interactableRects.set(`${it.col},${it.row}`, rect);
     }
 
     // Player.

@@ -38,8 +38,39 @@
   },
   "exhibit": {
     "add": "添加展品",
+    "edit": "编辑",
+    "delete": "删除",
+    "confirmDelete": "移除这件展品？此操作不可撤销。",
     "empty": "这里还什么都没有。",
-    "donatedBy": "由 {{name}} 捐赠"
+    "donatedBy": "由 {{name}} 捐赠",
+    "comingSoon": "这个展厅会在后续版本开放。"
+  },
+  "form": {
+    "newObject": "阁楼里的一个新箱子",
+    "title": "标题",
+    "titlePlaceholder": "这是什么？",
+    "story": "它的故事",
+    "storyPlaceholder": "它背后的故事……",
+    "image": "照片",
+    "choosePhoto": "选择照片",
+    "compressing": "正在处理照片……",
+    "era": "年代",
+    "year": "具体年份",
+    "decade": "年代（如 1990）",
+    "approx": "大约",
+    "place": "地点",
+    "category": "类别",
+    "tags": "标签",
+    "tagsHint": "用逗号分隔",
+    "visibility": "谁能看到",
+    "visPrivate": "仅自己",
+    "visMuseum": "本馆成员",
+    "saveError": "保存失败，请再试一次。"
+  },
+  "archive": {
+    "title": "档案柜",
+    "filter": "按标签筛选",
+    "all": "全部"
   },
   "letter": {
     "lockedBox": "一个锁着的邮筒",

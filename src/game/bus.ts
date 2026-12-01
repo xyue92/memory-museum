@@ -7,7 +7,9 @@ export type GameEvent =
   | { type: "exhibit:add"; zone: string }
   | { type: "fireplace:open" } // flowers / closing ceremony entry
   | { type: "guestbook:open" }
-  | { type: "daydream"; on: boolean };
+  | { type: "daydream"; on: boolean }
+  // React → game: which wall slots are filled, so the scene can light them up.
+  | { type: "slots:set"; zone: string; filled: number[] };
 
 type Handler = (e: GameEvent) => void;
 

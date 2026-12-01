@@ -45,6 +45,11 @@ The game layer never touches the database. It emits intents on `gameBus`
 
 ## Status
 
-Scaffold + first playable slice: entrance → main hall → 4 zones, movement +
-collision + A* pathfinding, time-of-day lighting, language switch, list-view
-fallback. Next milestones follow `docs/MVP.md` §11.
+- **Scaffold + scenes** (§11.2–3): entrance → main hall → 4 zones, movement +
+  collision + A* pathfinding, time-of-day lighting, language switch, list-view fallback.
+- **Attic · Objects & Stories loop** (§11.5): add / view / edit / delete object
+  exhibits with image compression, era / place / category / tag fields, wall-slot
+  mapping (12 cases + archive cabinet with tag filter). Runs **local-first** behind
+  a `Repo` interface (`src/data/`) — swap in the Supabase adapter when auth lands.
+
+Next milestones follow `docs/MVP.md` §11 (auth + 开馆, then the other three zones).

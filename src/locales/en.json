@@ -38,8 +38,39 @@
   },
   "exhibit": {
     "add": "Add an exhibit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Remove this exhibit? This can't be undone.",
     "empty": "Nothing here yet.",
-    "donatedBy": "Donated by {{name}}"
+    "donatedBy": "Donated by {{name}}",
+    "comingSoon": "This hall opens in a later update."
+  },
+  "form": {
+    "newObject": "A new box in the attic",
+    "title": "Title",
+    "titlePlaceholder": "What is it?",
+    "story": "Its story",
+    "storyPlaceholder": "The story behind it…",
+    "image": "Photo",
+    "choosePhoto": "Choose a photo",
+    "compressing": "Preparing photo…",
+    "era": "When",
+    "year": "Year",
+    "decade": "Decade",
+    "approx": "Approximate",
+    "place": "Place",
+    "category": "Category",
+    "tags": "Tags",
+    "tagsHint": "Separate with commas",
+    "visibility": "Who can see it",
+    "visPrivate": "Only me",
+    "visMuseum": "Museum members",
+    "saveError": "Couldn't save. Please try again."
+  },
+  "archive": {
+    "title": "Archive",
+    "filter": "Filter by tag",
+    "all": "All"
   },
   "letter": {
     "lockedBox": "A locked mailbox",
