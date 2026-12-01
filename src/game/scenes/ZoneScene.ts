@@ -30,6 +30,18 @@ export class ZoneScene extends RoomScene {
     for (const row of SLOT_ROWS) for (const col of SLOT_COLS) this.slotPos.push({ col, row });
   }
 
+  /** Where to land in the main hall — just inside the door this zone uses. */
+  private mainDoorSpawn(): { spawnCol: number; spawnRow: number } {
+    switch (this.zone) {
+      case "catchphrase":
+        return { spawnCol: 17, spawnRow: 5 }; // just below the wood door ②
+      case "sound":
+        return { spawnCol: 1, spawnRow: 7 }; // just inside the teal door ③
+      default:
+        return { spawnCol: 10, spawnRow: ROWS - 2 }; // fallback: the entrance doormat
+    }
+  }
+
   protected buildRoom(): RoomConfig {
     const slots: Interactable[] = this.slotPos.map((p, s) => ({
       col: p.col,
@@ -49,7 +61,8 @@ export class ZoneScene extends RoomScene {
       paletteKey: this.zone,
       tod: this.zone === "letter" || this.zone === "sound" ? "night" : this.zone === "catchphrase" ? "day" : undefined,
       isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1,
-      doors: [{ col: 10, row: ROWS - 1, to: "main", spawnCol: 10, spawnRow: 3 }],
+      // Back to the main hall, landing at the door this zone connects to.
+      doors: [{ col: 10, row: ROWS - 1, to: "main", ...this.mainDoorSpawn() }],
       interactables: slots,
     };
   }

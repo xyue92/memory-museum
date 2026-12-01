@@ -27,9 +27,9 @@ export class MainHallScene extends RoomScene {
       // Border + the whole back-wall band are walls; doors punch the openings.
       isWall: (c, r) => c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1 || (r >= 1 && r <= 4),
       doors: [
-        { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 2, spawnRow: 6 }, // wood door ② → hallway
-        { col: 0, row: 7, to: "zone:sound", spawnCol: COLS - 2, spawnRow: 7 }, // teal door ③ → record room
-        { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance
+        { col: 17, row: 4, to: "zone:catchphrase", spawnCol: 10, spawnRow: ROWS - 2 }, // → hallway (at its door)
+        { col: 0, row: 7, to: "zone:sound", spawnCol: 10, spawnRow: ROWS - 2 }, // → record room (at its door)
+        { col: 10, row: ROWS - 1, to: "entrance", spawnCol: 10, spawnRow: 1 }, // back to entrance (at its door)
       ],
       interactables: [
         { col: 10, row: 5, icon: WARM.fire, onInteract: () => gameBus.emit({ type: "fireplace:open" }) }, // hearth
@@ -64,8 +64,8 @@ export class MainHallScene extends RoomScene {
 
     place(68, 34, (c) => this.drawWindow(gfx(c))); // wall-hung → centre pivot
     place(160, 80, (c) => this.drawFireplace(gfx(c), c));
-    place(288, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right
-    place(8, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left
+    place(292, 80, (c) => this.drawWoodDoor(gfx(c), 272)); // ② right
+    place(11, 152, (c) => this.drawTealDoor(gfx(c), 0)); // ③ left
     place(236, 84, (c) => this.drawTV(gfx(c), c));
     place(42, 131, (c) => {
       this.drawGramophone(gfx(c), 26, 88);
@@ -487,26 +487,26 @@ export class MainHallScene extends RoomScene {
       r(px + 1, py + 1, pw - 2, 1, 0xb5804a); // top highlight
     };
 
-    // Frame.
-    r(x, 14, 32, 66, WARM.woodDark);
-    r(x + 2, 16, 28, 64, 0x6e4428);
+    // Frame (wider).
+    r(x, 14, 40, 66, WARM.woodDark);
+    r(x + 2, 16, 36, 64, 0x6e4428);
     // Two door leaves with a seam.
-    r(x + 3, 18, 26, 60, WARM.wood);
-    r(x + 15, 18, 2, 60, 0x4a3020); // centre seam
+    r(x + 3, 18, 34, 60, WARM.wood);
+    r(x + 18, 18, 2, 60, 0x4a3020); // centre seam
     // Panels: upper + lower on each leaf.
-    panel(x + 5, 22, 8, 22);
-    panel(x + 17, 22, 8, 22);
-    panel(x + 5, 48, 8, 26);
-    panel(x + 17, 48, 8, 26);
+    panel(x + 5, 22, 10, 22);
+    panel(x + 23, 22, 10, 22);
+    panel(x + 5, 48, 10, 26);
+    panel(x + 23, 48, 10, 26);
     // Knobs either side of the seam.
-    r(x + 12, 47, 2, 3, WARM.fireHot);
-    r(x + 18, 47, 2, 3, WARM.fireHot);
+    r(x + 15, 47, 2, 3, WARM.fireHot);
+    r(x + 21, 47, 2, 3, WARM.fireHot);
     // Threshold.
-    r(x + 2, 78, 28, 2, 0x4a3020);
+    r(x + 2, 78, 36, 2, 0x4a3020);
     // Plaque on the wall above.
-    r(x + 5, 6, 22, 7, WARM.woodDark);
-    r(x + 7, 8, 18, 3, WARM.cream);
-    r(x + 10, 9, 12, 1, WARM.woodDark); // engraving line
+    r(x + 8, 6, 24, 7, WARM.woodDark);
+    r(x + 10, 8, 20, 3, WARM.cream);
+    r(x + 13, 9, 14, 1, WARM.woodDark); // engraving line
   }
 
   private drawTealDoor(g: Phaser.GameObjects.Graphics, x: number): void {
@@ -514,10 +514,10 @@ export class MainHallScene extends RoomScene {
       g.fillStyle(c, 1);
       g.fillRect(xx, yy, w, h);
     };
-    r(x, 86, 16, 66, WARM.woodDark); // frame
-    r(x + 2, 90, 12, 62, 0x2c5a66); // teal door
-    r(x + 4, 96, 8, 20, 0x3f7d88); // upper light panel
-    r(x + 4, 120, 8, 24, 0x3f7d88);
-    r(x + (x === 0 ? 11 : 2), 118, 2, 3, WARM.fireHot); // knob
+    r(x, 86, 22, 66, WARM.woodDark); // frame (wider)
+    r(x + 2, 90, 18, 62, 0x2c5a66); // teal door
+    r(x + 4, 96, 14, 20, 0x3f7d88); // upper light panel
+    r(x + 4, 120, 14, 24, 0x3f7d88);
+    r(x + (x === 0 ? 16 : 3), 118, 2, 3, WARM.fireHot); // knob
   }
 }
