@@ -146,6 +146,39 @@ export class MainHallScene extends RoomScene {
     furn.fillTriangle(100, 118, 112, 118, 106, 104);
     furn.fillTriangle(110, 118, 122, 118, 116, 104);
 
+    // --- Refinements ---
+    // Crown molding along the top of the brick wall + a rug medallion.
+    r(back, 0, 5, W, 2, WARM.wood);
+    back.lineStyle(1, WARM.dusk, 0.45);
+    back.strokeRect(96, 120, 128, 38);
+    back.strokeRect(106, 128, 108, 22);
+
+    // Wall clock in the gap between the window and the fireplace.
+    furn.fillStyle(WARM.woodDark, 1);
+    furn.fillCircle(106, 16, 8);
+    furn.fillStyle(WARM.cream, 1);
+    furn.fillCircle(106, 16, 6);
+    furn.lineStyle(1, WARM.woodDark, 1);
+    furn.lineBetween(106, 16, 106, 11);
+    furn.lineBetween(106, 16, 110, 16);
+
+    // Window sill + little plants (concept art).
+    r(furn, 38, 52, 60, 4, WARM.wood);
+    furn.fillStyle(0x4f7a3f, 1);
+    furn.fillTriangle(46, 52, 54, 52, 50, 44);
+    furn.fillTriangle(82, 52, 90, 52, 86, 44);
+
+    // Sofa piping + an accent throw pillow.
+    furn.lineStyle(1, WARM.cream, 0.5);
+    furn.strokeRect(110, 132, 100, 20);
+    r(furn, 196, 132, 18, 14, WARM.dusk);
+
+    // Dust motes drifting in the window light.
+    for (const [mx, my] of [[70, 60], [84, 72], [60, 82]] as const) {
+      const mote = this.add.ellipse(mx, my, 2, 2, WARM.fireHot, 0.5).setDepth(5);
+      this.tweens.add({ targets: mote, y: my + 10, alpha: 0, duration: 2600 + mx * 12, repeat: -1, ease: "Sine.inOut" });
+    }
+
     // --- Doorways ---
     this.drawDoor(furn, 0, 5 * TILE, "left");
     this.drawDoor(furn, W - TILE, 5 * TILE, "right");

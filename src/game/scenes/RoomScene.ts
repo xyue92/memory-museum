@@ -114,7 +114,7 @@ export abstract class RoomScene extends Phaser.Scene {
     const sr = this.spawn.spawnRow ?? ROWS - 2;
     this.player = this.physics.add.sprite(sc * TILE + TILE / 2, sr * TILE + TILE / 2, "player");
     this.player.setDepth(10);
-    this.player.body?.setSize(8, 8).setOffset(1, 6);
+    this.player.body?.setSize(8, 6).setOffset(2, 9); // collide at the feet
     this.physics.add.collider(this.player, wallGroup);
 
     // Input.

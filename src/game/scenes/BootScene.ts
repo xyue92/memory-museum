@@ -14,16 +14,44 @@ export class BootScene extends Phaser.Scene {
 
   private makePlayer(): void {
     const g = this.make.graphics({ x: 0, y: 0 }, false);
-    g.fillStyle(0x3b4a6b); // coat
-    g.fillRect(2, 6, 6, 7);
-    g.fillStyle(0xe8c49a); // head
-    g.fillRect(3, 1, 4, 4);
-    g.fillStyle(0x2a2320); // hair
-    g.fillRect(3, 0, 4, 2);
-    g.fillStyle(0x2a2a2a); // feet
-    g.fillRect(2, 13, 2, 1);
-    g.fillRect(6, 13, 2, 1);
-    g.generateTexture("player", 10, 14);
+    const px = (x: number, y: number, w: number, h: number, c: number) => {
+      g.fillStyle(c, 1);
+      g.fillRect(x, y, w, h);
+    };
+    const hair = 0x4a3326;
+    const skin = 0xe8b98f;
+    const shirt = 0x3f7d88;
+    const shirtDark = 0x33656e;
+    const pants = 0x3a4a63;
+    const shoes = 0x2a2320;
+
+    // Hair.
+    px(3, 0, 6, 1, hair);
+    px(2, 1, 8, 3, hair);
+    px(2, 4, 2, 2, hair); // sideburns
+    px(8, 4, 2, 2, hair);
+    // Face + eyes.
+    px(3, 4, 6, 3, skin);
+    px(4, 5, 1, 1, 0x2a2320);
+    px(7, 5, 1, 1, 0x2a2320);
+    px(4, 6, 4, 1, skin); // (keep cheeks)
+    // Neck.
+    px(5, 7, 2, 1, skin);
+    // Shirt + collar + sleeves + hands.
+    px(2, 8, 8, 4, shirt);
+    px(2, 8, 8, 1, shirtDark); // collar line
+    px(1, 9, 1, 3, shirtDark); // left sleeve
+    px(10, 9, 1, 3, shirtDark); // right sleeve
+    px(1, 12, 1, 1, skin); // left hand
+    px(10, 12, 1, 1, skin); // right hand
+    // Pants (two legs).
+    px(3, 12, 2, 3, pants);
+    px(7, 12, 2, 3, pants);
+    // Shoes.
+    px(3, 15, 2, 1, shoes);
+    px(7, 15, 2, 1, shoes);
+
+    g.generateTexture("player", 12, 16);
     g.destroy();
   }
 
